@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="midnight-dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEMORA — هوشمندسازی یادگیری</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<style>
+:root {
+  --bg: #0B1120;
+  --sidebar: #101827;
+  --surface: #151F32;
+  --surface-hover: #1E2B41;
+  --surface-2: #1A253A;
+  --border: #24324B;
+  --border-strong: #324464;
+  --primary: #818CF8;
+  --primary-soft: rgba(129, 140, 248, 0.14);
+  --accent: #2DD4BF;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --success: #34D399;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --warning: #FBBF24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --danger: #FB7185;
+  --danger-soft: rgba(251, 113, 133, 0.14);
+  --text: #F1F5F9;
+  --text-muted: #94A3B8;
+  --text-dim: #64748B;
+  --radius: 10px;
+  --font-size: 14px;
+  --line-height: 1.55;
+  --pad: 16px;
+  --gap: 14px;
+  --sidebar-w: 248px;
+  --anim-ms: 180ms;
+  --font-sans: 'Vazirmatn', 'Inter', 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+}
+
+/* 12 Themes from 34.txt */
+[data-theme="midnight-dark"] {
+  --bg:#0B1120; --sidebar:#101827; --surface:#151F32; --surface-2:#1A253A; --surface-hover:#1E2B41;
+  --border:#24324B; --border-strong:#334566; --primary:#818CF8; --accent:#2DD4BF;
+  --success:#34D399; --warning:#FBBF24; --danger:#FB7185; --text:#F1F5F9; --text-muted:#94A3B8; --text-dim:#64748B;
+}
+[data-theme="pure-light"] {
+  --bg:#F7F8FC; --sidebar:#F0F2F8; --surface:#FFFFFF; --surface-2:#F2F4F9; --surface-hover:#E8ECF5;
+  --border:#DCE1EC; --border-strong:#C4CCE0; --primary:#6366F1; --accent:#0D9488;
+  --success:#059669; --warning:#D97706; --danger:#E11D48; --text:#172033; --text-muted:#64748B; --text-dim:#8A96AA;
+}
+[data-theme="amoled-black"] {
+  --bg:#000000; --sidebar:#08080A; --surface:#0F1115; --surface-2:#161920; --surface-hover:#1E222B;
+  --border:#232833; --border-strong:#343B4A; --primary:#818CF8; --accent:#2DD4BF;
+  --success:#34D399; --warning:#FBBF24; --danger:#FB7185; --text:#F8FAFC; --text-muted:#9CA3AF; --text-dim:#6B7280;
+}
+[data-theme="ocean-blue"] {
+  --bg:#07131D; --sidebar:#0B1C2A; --surface:#0F2536; --surface-2:#142F44; --surface-hover:#1A3B54;
+  --border:#204561; --border-strong:#2E5D80; --primary:#38BDF8; --accent:#2DD4BF;
+  --success:#34D399; --warning:#FBBF24; --danger:#FB7185; --text:#EBF6FC; --text-muted:#8FB3C9; --text-dim:#5F849C;
+}
+[data-theme="forest-green"] {
+  --bg:#081410; --sidebar:#0D1E18; --surface:#122820; --surface-2:#173228; --surface-hover:#1E4033;
+  --border:#244B3C; --border-strong:#316652; --primary:#34D399; --accent:#A3E635;
+  --success:#4ADE80; --warning:#FBBF24; --danger:#FB7185; --text:#ECFDF5; --text-muted:#8FB8A8; --text-dim:#5E8777;
+}
+[data-theme="purple-nebula"] {
+  --bg:#0F0B1A; --sidebar:#151024; --surface:#1C1530; --surface-2:#231B3B; --surface-hover:#2C224A;
+  --border:#362A59; --border-strong:#4B3A7A; --primary:#A78BFA; --accent:#F472B6;
+  --success:#34D399; --warning:#FBBF24; --danger:#FB7185; --text:#F5F3FF; --text-muted:#A99DC9; --text-dim:#756899;
+}
+[data-theme="rose-pink"] {
+  --bg:#160A10; --sidebar:#1E0E16; --surface:#27131D; --surface-2:#301824; --surface-hover:#3D1F2E;
+  --border:#4A2638; --border-strong:#63334B; --primary:#FB7185; --accent:#F9A8D4;
+  --success:#34D399; --warning:#FBBF24; --danger:#F43F5E; --text:#FFF1F4; --text-muted:#C99AAB; --text-dim:#946677;
+}
+[data-theme="coffee-brown"] {
+  --bg:#140F0C; --sidebar:#1C1511; --surface:#251C17; --surface-2:#2E231D; --surface-hover:#3A2C24;
+  --border:#47362C; --border-strong:#5E483B; --primary:#D9A066; --accent:#E6B88A;
+  --success:#6EE7B7; --warning:#FCD34D; --danger:#FDA4AF; --text:#FBF5EF; --text-muted:#B8A190; --text-dim:#877161;
+}
+[data-theme="nord"] {
+  --bg:#242933; --sidebar:#2E3440; --surface:#3B4252; --surface-2:#434C5E; --surface-hover:#4C566A;
+  --border:#4E586C; --border-strong:#616E88; --primary:#88C0D0; --accent:#81A1C1;
+  --success:#A3BE8C; --warning:#EBCB8B; --danger:#BF616A; --text:#ECEFF4; --text-muted:#B8C2D4; --text-dim:#8893A8;
+}
+[data-theme="sepia-reading"] {
+  --bg:#F5EFE2; --sidebar:#ECE4D3; --surface:#FCF8EF; --surface-2:#EFE8D8; --surface-hover:#E5DCC8;
+  --border:#D6CBB5; --border-strong:#BFB195; --primary:#8C5A2B; --accent:#2F6F6D;
+  --success:#2F7A4D; --warning:#B46B0E; --danger:#B53A3A; --text:#2B2118; --text-muted:#665545; --text-dim:#8C7A68;
+}
+[data-theme="slate-gray"] {
+  --bg:#11151B; --sidebar:#171C24; --surface:#1E242E; --surface-2:#242B37; --surface-hover:#2C3544;
+  --border:#313B4B; --border-strong:#414E63; --primary:#94A3B8; --accent:#38BDF8;
+  --success:#34D399; --warning:#FBBF24; --danger:#FB7185; --text:#F1F5F9; --text-muted:#94A3B8; --text-dim:#64748B;
+}
+[data-theme="dracula"] {
+  --bg:#1E1F29; --sidebar:#232530; --surface:#282A36; --surface-2:#303342; --surface-hover:#383C4E;
+  --border:#44475A; --border-strong:#565A73; --primary:#BD93F9; --accent:#FF79C6;
+  --success:#50FA7B; --warning:#F1FA8C; --danger:#FF5555; --text:#F8F8F2; --text-muted:#A8B0D3; --text-dim:#757CA3;
+}
+
+[data-density="compact"] { --pad: 11px; --gap: 10px; }
+[data-density="comfortable"] { --pad: 20px; --gap: 18px; }
+[data-anim="off"] { --anim-ms: 0ms; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: var(--bg); color: var(--text);
+  font-family: var(--font-sans); font-size: var(--font-size); line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
+}
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+svg { display: block; flex-shrink: 0; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.mono { font-family: var(--font-mono); }
+
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+
+.app-shell { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); height: 100vh; overflow: hidden; }
+.app-shell.sidebar-collapsed { grid-template-columns: 0 minmax(0, 1fr); }
+.app-shell.sidebar-collapsed .sidebar { overflow: hidden; border: none; width: 0; padding: 0; }
+
+.sidebar {
+  background: var(--sidebar); border-inline-end: 1px solid var(--border);
+  display: flex; flex-direction: column; height: 100vh; overflow-y: auto; z-index: 40;
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 14px 14px 12px; border-bottom: 1px solid var(--border); }
+.brand-mark { width: 32px; height: 32px; border-radius: calc(var(--radius) - 2px); background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 16px; }
+.brand-title { font-weight: 700; font-size: 15px; letter-spacing: 0.5px; line-height: 1.2; }
+.brand-sub { font-size: 11px; color: var(--text-muted); }
+
+.nav-group { padding: 8px 10px 2px; border-bottom: 1px solid var(--border); }
+.nav-group:last-child { border-bottom: none; }
+.nav-label { font-size: 10px; font-weight: 700; color: var(--text-dim); padding: 4px 8px; text-transform: uppercase; letter-spacing: 0.4px; }
+.nav-item {
+  width: 100%; display: flex; align-items: center; gap: 9px; padding: 7px 9px;
+  border: 1px solid transparent; background: transparent; color: var(--text-muted);
+  border-radius: calc(var(--radius) - 2px); cursor: pointer; text-align: start;
+  transition: background var(--anim-ms), color var(--anim-ms), border-color var(--anim-ms); margin-bottom: 2px; font-size: 13px;
+}
+.nav-item:hover { background: var(--surface-hover); color: var(--text); }
+.nav-item.active { background: var(--primary-soft); color: var(--text); border-color: var(--primary); font-weight: 600; }
+.nav-item.active svg { color: var(--primary); }
+.nav-badge { margin-inline-start: auto; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px; background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+.nav-item.active .nav-badge { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.sidebar-footer { margin-top: auto; padding: 10px 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.profile-chip { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+.profile-chip:hover { border-color: var(--primary); }
+.avatar-circle { width: 28px; height: 28px; border-radius: 50%; background: var(--primary-soft); border: 1px solid var(--primary); color: var(--primary); display: grid; place-items: center; font-weight: 700; font-size: 12px; flex-shrink: 0; }
+
+.main-area { display: flex; flex-direction: column; height: 100vh; overflow: hidden; min-width: 0; }
+.topbar {
+  height: 52px; background: var(--sidebar); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px; padding: 0 16px; flex-shrink: 0;
+}
+.topbar-title { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-spacer { flex: 1; }
+.search-trigger {
+  display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px;
+  border-radius: calc(var(--radius) - 2px); border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-muted); cursor: pointer; min-width: 190px; font-size: 12px;
+}
+.search-trigger:hover { border-color: var(--border-strong); color: var(--text); }
+.kbd { margin-inline-start: auto; font-family: var(--font-mono); font-size: 10px; padding: 1px 5px; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--sidebar); color: var(--text-dim); }
+.content { flex: 1; overflow-y: auto; padding: 18px 20px; min-width: 0; }
+.content-inner { max-width: 1280px; margin: 0 auto; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--pad); }
+.card-title { font-size: 14px; font-weight: 700; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card-sub { font-size: 12px; color: var(--text-muted); }
+
+.grid { display: grid; gap: var(--gap); }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.span-2 { grid-column: span 2; }
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; }
+.wrap { flex-wrap: wrap; }
+.mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; }
+.mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; }
+
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 14px; display: flex; flex-direction: column; gap: 3px; }
+.kpi-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+.kpi-val { font-size: 22px; font-weight: 700; line-height: 1.2; }
+.kpi-meta { font-size: 11px; color: var(--text-dim); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 34px; padding: 0 13px; border-radius: calc(var(--radius) - 2px);
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  font-weight: 500; font-size: 13px; cursor: pointer; transition: background var(--anim-ms), border-color var(--anim-ms); white-space: nowrap;
+}
+.btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-primary:hover { filter: brightness(1.08); background: var(--primary); border-color: var(--primary); }
+.btn-success { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+.btn-warning { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
+.btn-danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--text-muted); }
+.btn-ghost:hover { background: var(--surface-hover); color: var(--text); border-color: transparent; }
+.btn-sm { height: 29px; padding: 0 9px; font-size: 12px; }
+.btn-icon { width: 32px; height: 32px; padding: 0; }
+.btn-lg { height: 44px; padding: 0 22px; font-size: 15px; font-weight: 700; }
+
+.input, .select, .textarea {
+  width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px); padding: 7px 10px; color: var(--text); outline: none;
+  transition: border-color var(--anim-ms); font-size: 13px;
+}
+.input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
+.textarea { min-height: 88px; resize: vertical; }
+.field-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+.field { margin-bottom: 11px; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600;
+  padding: 2px 8px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
+}
+.badge-primary { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+.badge-accent { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.badge-success { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+.badge-warning { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
+.badge-danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+.switch { position: relative; display: inline-flex; align-items: center; width: 38px; height: 21px; cursor: pointer; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch-track { position: absolute; inset: 0; background: var(--surface-hover); border: 1px solid var(--border-strong); border-radius: 99px; transition: background var(--anim-ms); }
+.switch-thumb { position: absolute; width: 15px; height: 15px; border-radius: 50%; background: var(--text-muted); top: 2px; inset-inline-start: 2px; transition: transform var(--anim-ms), background var(--anim-ms); }
+.switch input:checked + .switch-track { background: var(--primary); border-color: var(--primary); }
+.switch input:checked + .switch-track .switch-thumb { transform: translateX(17px); background: #fff; }
+html[dir="rtl"] .switch input:checked + .switch-track .switch-thumb { transform: translateX(-17px); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: start; vertical-align: middle; }
+th { background: var(--surface-2); font-weight: 600; color: var(--text-muted); font-size: 11.5px; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--surface-hover); }
+
+.progress-bar { height: 7px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); border-radius: 99px; transition: width var(--anim-ms); }
+
+/* Study card */
+.study-stage { max-width: 800px; margin: 0 auto; }
+.flashcard {
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: calc(var(--radius) + 4px);
+  padding: 26px 24px; min-height: 310px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+}
+.anim-fade { animation: memFade var(--anim-ms) ease; }
+.anim-slide { animation: memSlide var(--anim-ms) ease; }
+.anim-flip { animation: memFlip var(--anim-ms) ease; }
+@keyframes memFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes memSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes memFlip { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+
+.flashcard-front { font-size: 21px; font-weight: 600; line-height: 1.65; text-align: center; padding: 10px 0; white-space: pre-wrap; }
+.flashcard-back { border-top: 1px solid var(--border); padding-top: 16px; font-size: 16px; line-height: 1.7; white-space: pre-wrap; }
+.cloze-blank { display: inline-block; padding: 0 9px; border-radius: 6px; background: var(--primary-soft); border: 1px solid var(--primary); color: var(--primary); font-weight: 700; }
+.cloze-revealed { display: inline-block; padding: 0 8px; border-radius: 6px; background: var(--success-soft); border: 1px solid var(--success); color: var(--success); font-weight: 700; }
+.formula-box { font-family: var(--font-mono); direction: ltr; unicode-bidi: isolate; background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 8px; padding: 10px 16px; font-size: 17px; display: inline-block; }
+.code-box { font-family: var(--font-mono); direction: ltr; unicode-bidi: isolate; text-align: left; background: var(--bg); border: 1px solid var(--border-strong); border-radius: 8px; padding: 12px 14px; font-size: 13px; overflow-x: auto; white-space: pre; }
+
+.rate-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.rate-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 11px 8px; border-radius: var(--radius); border: 1px solid var(--border); cursor: pointer; transition: filter var(--anim-ms); }
+.rate-btn strong { font-size: 14px; }
+.rate-btn span { font-size: 11px; opacity: 0.85; }
+.rate-btn.again { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+.rate-btn.hard { border-color: var(--warning); background: var(--warning-soft); color: var(--warning); }
+.rate-btn.good { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+.rate-btn.easy { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.rate-btn:hover { filter: brightness(1.1); }
+
+.mcq-option { width: 100%; text-align: start; padding: 10px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; display: flex; align-items: center; gap: 10px; }
+.mcq-option:hover { border-color: var(--primary); }
+.mcq-option.correct { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+.mcq-option.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+/* 7-Box Leitner Visual matching 34.txt */
+.leitner-wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.leitner-row-2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.leitner-box {
+  background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: var(--radius);
+  padding: 12px 10px; text-align: center; cursor: pointer; transition: border-color var(--anim-ms), background var(--anim-ms);
+}
+.leitner-box:hover { border-color: var(--primary); background: var(--surface-hover); }
+.leitner-box.active { border-color: var(--primary); background: var(--primary-soft); }
+.leitner-num { font-size: 22px; font-weight: 700; line-height: 1.2; margin: 4px 0; }
+.leitner-title { font-size: 11px; font-weight: 700; color: var(--primary); }
+.leitner-lbl { font-size: 11px; color: var(--text-muted); }
+
+/* Deck cards & folders */
+.deck-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px; display: flex; flex-direction: column; gap: 9px; }
+.deck-card:hover { border-color: var(--border-strong); }
+.deck-card.dragging { opacity: 0.5; border-color: var(--primary); }
+.folder-drop { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface-2); font-size: 12px; cursor: pointer; }
+.folder-drop.drag-over { border-color: var(--accent); background: var(--accent-soft); }
+.deck-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+/* Calendar */
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.cal-head { text-align: center; font-size: 11px; font-weight: 700; color: var(--text-muted); padding: 5px 0; }
+.cal-day { min-height: 66px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; }
+.cal-day:hover { border-color: var(--primary); }
+.cal-day.today { border-color: var(--primary); background: var(--primary-soft); }
+.cal-day.selected { border-color: var(--accent); }
+.cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
+
+/* Heatmap */
+.heatmap-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+.heatmap-col { display: grid; grid-template-rows: repeat(7, 13px); gap: 4px; }
+.heatmap-cell { border-radius: 3px; background: var(--surface-2); border: 1px solid var(--border); }
+
+/* Mind map */
+.mindmap-viewport { width: 100%; height: 480px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: grab; }
+.mindmap-viewport:active { cursor: grabbing; }
+.mindmap-viewport svg { width: 100%; height: 100%; }
+
+/* Image occlusion */
+.occ-stage { position: relative; width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; min-height: 250px; display: flex; align-items: center; justify-content: center; user-select: none; }
+.occ-wrapper { position: relative; display: inline-block; max-width: 100%; }
+.occ-wrapper img { display: block; max-width: 100%; max-height: 440px; height: auto; pointer-events: none; }
+.occ-rect { position: absolute; border: 2px solid var(--warning); background: rgba(251, 191, 36, 0.88); color: #111; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 3px; }
+.occ-rect.active-q { border-color: var(--danger); background: rgba(251, 113, 133, 0.92); color: #fff; }
+.occ-rect.selected { border-color: var(--primary); background: rgba(129, 140, 248, 0.9); color: #fff; }
+.occ-rect.revealed { background: rgba(52, 211, 153, 0.16); border-color: var(--success); color: var(--success); }
+
+/* Themes swatch grid */
+.theme-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.theme-tile { border: 1px solid var(--border); border-radius: 8px; padding: 8px; cursor: pointer; background: var(--surface-2); text-align: start; font-size: 12px; }
+.theme-tile.active { border-color: var(--primary); background: var(--primary-soft); }
+.theme-dots { display: flex; gap: 4px; margin-bottom: 5px; }
+.theme-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.18); }
+
+/* Modal & Toast */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+.modal { width: 100%; max-width: 600px; max-height: 88vh; background: var(--surface); border: 1px solid var(--border-strong); border-radius: calc(var(--radius) + 2px); display: flex; flex-direction: column; overflow: hidden; }
+.modal-lg { max-width: 820px; }
+.modal-head { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
+.modal-body { padding: 15px 16px; overflow-y: auto; }
+.modal-foot { padding: 11px 16px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+
+.toast-container { position: fixed; bottom: 16px; inset-inline-end: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 200; }
+.toast { background: var(--surface-2); border: 1px solid var(--border-strong); border-inline-start: 3px solid var(--primary); color: var(--text); padding: 9px 13px; border-radius: 8px; font-size: 13px; min-width: 220px; max-width: 340px; }
+.toast.success { border-inline-start-color: var(--success); }
+.toast.warning { border-inline-start-color: var(--warning); }
+.toast.danger { border-inline-start-color: var(--danger); }
+
+.hidden { display: none !important; }
+.empty-state { text-align: center; padding: 32px 16px; color: var(--text-muted); }
+
+@media (max-width: 1020px) {
+  .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-4, .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 780px) {
+  .app-shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: fixed; top: 0; bottom: 0; inset-inline-start: 0; transform: translateX(100%); transition: transform 0.18s; width: 256px; }
+  html[dir="ltr"] .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0) !important; }
+  .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: minmax(0, 1fr); }
+  .span-2 { grid-column: auto; }
+  .rate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .leitner-wrap, .leitner-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .search-trigger { min-width: 0; }
+  .search-trigger .search-text, .search-trigger .kbd { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="app-shell" id="appShell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">M</div>
+      <div>
+        <div class="brand-title">MEMORA</div>
+        <div class="brand-sub" id="brandSub">هوشمندسازی یادگیری</div>
+      </div>
+    </div>
+    <nav id="sidebarNav"></nav>
+    <div class="sidebar-footer">
+      <div class="profile-chip" id="profileSwitchBtn" title="Switch Profile">
+        <div class="avatar-circle" id="profileAvatar">A</div>
+        <div style="min-width:0;flex:1;">
+          <div id="profileNameLbl" style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">کاربر اصلی</div>
+          <div style="font-size:10px;color:var(--text-dim);" id="envBadge">آفلاین محلی</div>
+        </div>
+        <span class="ltr mono" style="font-size:10px;color:var(--text-dim);">v2.0</span>
+      </div>
+      <div class="flex gap-1">
+        <button class="btn btn-sm" id="langToggleBtn" style="flex:1;"></button>
+        <button class="btn btn-icon btn-sm" id="quickThemeBtn" title="Cycle Theme"></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <button class="btn btn-icon btn-ghost" id="sidebarToggleBtn" title="Toggle Sidebar"></button>
+      <div class="topbar-title" id="topbarTitle">داشبورد</div>
+      <div class="topbar-spacer"></div>
+      <button class="search-trigger" id="globalSearchBtn">
+        <span id="searchIconSlot"></span>
+        <span class="search-text" id="searchPlaceholderTxt">جستجو در همه چیز...</span>
+        <span class="kbd">Ctrl+K</span>
+      </button>
+      <button class="btn btn-sm" id="quickAddBtn" title="Quick Add Card"></button>
+      <button class="btn btn-primary btn-sm" id="quickStudyBtn"></button>
+    </header>
+    <main class="content">
+      <div class="content-inner" id="viewRoot"></div>
+    </main>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div class="toast-container" id="toastRoot"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const ROOT_KEY = 'memora_v2_profiles';
+  const MS_DAY = 86400000;
+
+  // ---------- Crisp Integer-ViewBox Inline SVG Icons ----------
+  const I = {
+    dashboard:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>',
+    study:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+    decks:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>',
+    browse:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>',
+    leitner:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="5" height="11" rx="1"/><rect x="10" y="6" width="5" height="15" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>',
+    import:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>',
+    ai:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8L4.3 10.7l5.8 1.9L12 18.4l1.9-5.8 5.8-1.9-5.8-1.9z"/></svg>',
+    mindmaps:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 11.2 16.5 6.8M7.5 12.8 16.5 17.2"/></svg>',
+    occlusion:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="6" height="5" fill="currentColor" fill-opacity="0.3"/></svg>',
+    calendar:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+    planner:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    stats:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg>',
+    exam:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+    pomodoro:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>',
+    trophy:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+    plugins:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+    trash:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>',
+    settings:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    search:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+    menu:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+    plus:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    moon:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    star:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>',
+    flag:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg>',
+    volume:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
+    edit:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+    undo:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>',
+    copy:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    close:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    folder:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',
+    pause:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
+    reset:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>'
+  };
+
+  const THEMES = [
+    { id:'midnight-dark', name:'Midnight Dark', sw:['#0B1120','#151F32','#818CF8','#2DD4BF'] },
+    { id:'pure-light', name:'Pure Light', sw:['#F7F8FC','#FFFFFF','#6366F1','#0D9488'] },
+    { id:'amoled-black', name:'AMOLED Black', sw:['#000000','#0F1115','#818CF8','#2DD4BF'] },
+    { id:'ocean-blue', name:'Ocean Blue', sw:['#07131D','#0F2536','#38BDF8','#2DD4BF'] },
+    { id:'forest-green', name:'Forest Green', sw:['#081410','#122820','#34D399','#A3E635'] },
+    { id:'purple-nebula', name:'Purple Nebula', sw:['#0F0B1A','#1C1530','#A78BFA','#F472B6'] },
+    { id:'rose-pink', name:'Rose Pink', sw:['#160A10','#27131D','#FB7185','#F9A8D4'] },
+    { id:'coffee-brown', name:'Coffee Brown', sw:['#140F0C','#251C17','#D9A066','#E6B88A'] },
+    { id:'nord', name:'Nord', sw:['#242933','#3B4252','#88C0D0','#A3BE8C'] },
+    { id:'sepia-reading', name:'Sepia Reading', sw:['#F5EFE2','#FCF8EF','#8C5A2B','#2F6F6D'] },
+    { id:'slate-gray', name:'Slate Gray', sw:['#11151B','#1E242E','#94A3B8','#38BDF8'] },
+    { id:'dracula', name:'Dracula', sw:['#1E1F29','#282A36','#BD93F9','#FF79C6'] }
+  ];
+
+  const AI_JSON_PROMPT = `تو یک متخصص طراحی فلش‌کارت و یادگیری مبتنی بر Active Recall و Spaced Repetition هستی.
+از محتوایی که برایت ارسال می‌کنم فلش‌کارت‌های آموزشی استاندارد و مناسب نرم‌افزار Memora تولید کن.
+قوانین: هر کارت فقط یک مفهوم اصلی داشته باشد، سؤال‌ها واضح و کوتاه باشند، کارت تکراری نساز، از Minimum Information Principle و در موارد مناسب Cloze Deletion استفاده کن.
+خروجی صرفاً JSON معتبر باشد بدون هیچ توضیح اضافی:
+
+{
+  "version": "1.0",
+  "deck": "English/Vocabulary",
+  "source_language": "en-US",
+  "target_language": "fa-IR",
+  "cards": [
+    {
+      "type": "basic",
+      "front": "متن سؤال",
+      "back": "متن پاسخ",
+      "hint": "راهنمای اختیاری",
+      "example": "مثال",
+      "example_translation": "ترجمه مثال",
+      "pronunciation": "",
+      "part_of_speech": "",
+      "explanation": "توضیح تکمیلی",
+      "mnemonic": "ترفند حفظ",
+      "tags": ["tag1", "tag2"],
+      "difficulty": "medium",
+      "source_page": null
+    },
+    {
+      "type": "cloze",
+      "front": "The capital of France is {{c1::Paris}}.",
+      "back": "Paris",
+      "tags": ["geography"],
+      "difficulty": "easy"
+    }
+  ]
+}`;
+
+  const I18N = {
+    fa: {
+      brandSub:'هوشمندسازی یادگیری', searchPh:'جستجو در همه چیز...', startStudy:'شروع مطالعه امروز', quickAdd:'کارت جدید',
+      gCore:'اصلی', gTools:'ابزارهای هوشمند', gExtra:'تخصصی و سیستم',
+      dashboard:'داشبورد', study:'مطالعه اکنون', decks:'دسته‌ها و پوشه‌ها', browse:'مرورگر کارت‌ها', leitner:'جعبه لایتنر',
+      import:'ورود / خروج داده', ai:'دستیار AI و پرامپت', mindmaps:'نقشه ذهنی', occlusion:'پوشش تصویر',
+      calendar:'تقویم', planner:'برنامه‌ریز', stats:'آمار و تحلیل', exam:'حالت آزمون', pomodoro:'پومودورو',
+      achievements:'دستاوردها', plugins:'افزونه‌ها', trash:'سطل زباله', settings:'تنظیمات',
+      langBtn:'English (LTR)', offline:'آفلاین محلی', desktop:'دسکتاپ ویندوز',
+      dataInsuff:'داده کافی نیست', again:'دوباره', hard:'سخت', good:'خوب', easy:'آسان',
+      reveal:'نمایش پاسخ', save:'ذخیره', cancel:'انصراف', del:'حذف', edit:'ویرایش', close:'بستن'
+    },
+    en: {
+      brandSub:'Smart Spaced Learning', searchPh:'Search anything...', startStudy:"Start Today's Study", quickAdd:'New Card',
+      gCore:'Core', gTools:'Smart Tools', gExtra:'System & Extras',
+      dashboard:'Dashboard', study:'Study Now', decks:'Decks & Folders', browse:'Card Browser', leitner:'Leitner 7-Box',
+      import:'Import / Export', ai:'AI & Prompts', mindmaps:'Mind Maps', occlusion:'Image Occlusion',
+      calendar:'Calendar', planner:'Study Planner', stats:'Statistics', exam:'Exam Mode', pomodoro:'Focus Timer',
+      achievements:'Achievements', plugins:'Plugins', trash:'Trash', settings:'Settings',
+      langBtn:'فارسی (RTL)', offline:'Offline Local', desktop:'Windows Desktop',
+      dataInsuff:'Data Insufficient', again:'Again', hard:'Hard', good:'Good', easy:'Easy',
+      reveal:'Show Answer', save:'Save', cancel:'Cancel', del:'Delete', edit:'Edit', close:'Close'
+    }
+  };
+
+  function uid(p='id') { return `${p}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,7)}`; }
+  function todayStr(d=new Date()) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+  function escapeHtml(s) { return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  function sanitizeSafeHtml(s) { return escapeHtml(s).replace(/&lt;(\/?)(b|i|u|code|mark)&gt;/gi, '<$1$2>'); }
+  function normalizeFa(s) {
+    return String(s??'').trim().toLowerCase()
+      .replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ').replace(/\s+/g,' ');
+  }
+  function toDigits(v) {
+    const str = String(v);
+    if (cur().settings.digitMode !== 'fa') return str;
+    return str.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+  }
+  function g2j(gy, gm, gd) {
+    const gdm=[0,31,59,90,120,151,181,212,243,273,304,334];
+    const gy2 = gm>2 ? gy+1 : gy;
+    let days = 355666 + 365*gy + Math.floor((gy2+3)/4) - Math.floor((gy2+99)/100) + Math.floor((gy2+399)/400) + gd + gdm[gm-1];
+    let jy = -1595 + 33*Math.floor(days/12053); days%=12053; jy += 4*Math.floor(days/1461); days%=1461;
+    if (days>365){ jy += Math.floor((days-1)/365); days=(days-1)%365; }
+    const jm = days<186 ? 1+Math.floor(days/31) : 7+Math.floor((days-186)/30);
+    const jd = 1 + (days<186 ? days%31 : (days-186)%30);
+    return [jy,jm,jd];
+  }
+  const J_MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+  const G_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  function makeProfileData(name='کاربر اصلی', lang='fa') {
+    const now = Date.now();
+    const srs0 = () => ({ due: now-1000, interval:0, ease:2.5, reps:0, lapses:0, stability:0, difficulty:5, box:1, lastReview:0, state:'new' });
+    return {
+      id: uid('prof'),
+      name,
+      avatar: (name || 'M').slice(0,1).toUpperCase(),
+      settings: {
+        lang, theme:'midnight-dark', customColors:null, fontSize:14, lineHeight:1.55, radius:10, density:'normal',
+        animations:true, studyAnim:'fade', digitMode:'en', calendarMode:'jalali',
+        dailyGoal:25, maxStudyMin:45, defaultAlgo:'fsrs', desiredRetention:0.9, maxInterval:365,
+        learningSteps:'1m 10m', relearningSteps:'10m',
+        leitnerBoxCount:7, leitnerIntervals:[1,2,4,8,15,30,60],
+        notificationsEnabled:true, minimizeToTray:true,
+        ttsRate:1.0, ttsLang:'en-US',
+        gamificationEnabled:true,
+        ai:{ endpoint:'https://api.openai.com/v1/chat/completions', apiKey:'', model:'gpt-4o-mini' },
+        plugins:{ occlusion:true, mindmaps:true, pomodoro:true, calendar:true, planner:true, exam:true, ai:true, tts:true, gamification:true, leech:true }
+      },
+      folders: [
+        { id:'fld-uni', name:'دانشگاه', color:'#818CF8', inheritedAlgo:'fsrs' },
+        { id:'fld-lang', name:'زبان انگلیسی', color:'#2DD4BF', inheritedAlgo:'fsrs' }
+      ],
+      decks: [
+        {
+          id:'deck-mat', folderId:'fld-uni', name:'مهندسی مواد — خواص مکانیکی', description:'تنش، کرنش، سختی، چقرمگی و فرمول‌های پایه',
+          color:'#818CF8', favorite:true, archived:false, deletedAt:null, algoOverride:'', newPerDay:15, reviewPerDay:80, desiredRetention:0.9,
+          recommendedTime:'15:30', examDate:'', reminderTime:''
+        },
+        {
+          id:'deck-en', folderId:'fld-lang', name:'English Vocabulary', description:'واژگان علمی و روزمره با تلفظ IPA و مثال',
+          color:'#2DD4BF', favorite:false, archived:false, deletedAt:null, algoOverride:'fsrs', newPerDay:10, reviewPerDay:60, desiredRetention:0.9,
+          recommendedTime:'09:00', examDate:'', reminderTime:''
+        }
+      ],
+      cards: [
+        { id:'c1', deckId:'deck-mat', type:'basic', front:'تفاوت اصلی تنش مهندسی و تنش حقیقی چیست؟', back:'تنش مهندسی نسبت نیرو به سطح مقطع اولیه (A₀) است، ولی تنش حقیقی نسبت نیرو به سطح مقطع لحظه‌ای (Aᵢ) است.', hint:'مخرج کسر را مقایسه کنید', tags:['تنش','کشش'], note:'', starred:true, flagged:false, suspended:false, deletedAt:null, srs:srs0() },
+        { id:'c2', deckId:'deck-mat', type:'cloze', front:'در ناحیه الاستیک خطی، شیب نمودار تنش-کرنش برابر با {{c1::مدول یانگ (E)}} است.', back:'قانون هوک: σ = E · ε', hint:'واحد آن GPa یا MPa است', tags:['الاستیک'], note:'', starred:false, flagged:false, suspended:false, deletedAt:null, srs:srs0() },
+        { id:'c3', deckId:'deck-mat', type:'mcq', front:'کدام آزمون انرژی جذب‌شده در شکست ضربه‌ای را می‌سنجد؟', back:'آزمون شارپی (Charpy)', options:['برینل (Brinell)','شارپی (Charpy)','خزش (Creep)','خستگی (Fatigue)'], answerIndex:1, tags:['ضربه','چقرمگی'], note:'', starred:false, flagged:false, suspended:false, deletedAt:null, srs:srs0() },
+        { id:'c4', deckId:'deck-mat', type:'tf', front:'آزمون سختی‌سنجی راکول بر پایه عمق فرورفتگی کار می‌کند.', back:'صحیح (True) — راکول عمق نفوذ فرورونده را می‌سنجد.', answerBool:true, tags:['سختی'], note:'', starred:false, flagged:false, suspended:false, deletedAt:null, srs:srs0() },
+        { id:'c5', deckId:'deck-mat', type:'formula', front:'فرمول تنش مهندسی در کشش تک‌محوره:', back:'نیروی محوری تقسیم بر سطح مقطع اولیه', formula:'σ = F / A₀', tags:['فرمول'], note:'', starred:false, flagged:false, suspended:false, deletedAt:null, srs:srs0() },
+        { id:'c6', deckId:'deck-mat', type:'code', front:'تابع پایتون محاسبه تنش مهندسی:', back:'تقسیم نیرو بر مساحت (با محافظت از تقسیم بر صفر)', code:'def eng_stress(force_n, area_mm2):\n    return force_n / area_mm2 if area_mm2 > 0 else 0.0', tags:['python','code'], note:'', starred:false, flagged:false, suspended:false, deletedAt:null, srs:srs0() },
+        { id:'c7', deckId:'deck-en', type:'vocab', word:'Knowledge', phonetic:'/ˈnɒl.ɪdʒ/', partOfSpeech:'noun', meaning:'دانش، آگاهی', example:'Knowledge is power.', exampleTranslation:'دانش قدرت است.', synonyms:'wisdom, insight', antonyms:'ignorance', front:'Knowledge', back:'دانش، آگاهی', hint:'Starts with silent K', tags:['english','general'], note:'', starred:true, flagged:false, suspended:false, deletedAt:null, srs:srs0() },
+        { id:'c8', deckId:'deck-en', type:'vocab', word:'Ductility', phonetic:'/dʌkˈtɪləti/', partOfSpeech:'noun', meaning:'شکل‌پذیری', example:'Copper has high ductility.', exampleTranslation:'مس شکل‌پذیری بالایی دارد.', synonyms:'malleability', antonyms:'brittleness', front:'Ductility', back:'شکل‌پذیری', tags:['materials','english'], note:'', starred:false, flagged:false, suspended:false, deletedAt:null, srs:srs0() },
+        { id:'c9', deckId:'deck-en', type:'vocab', word:'Resilient', phonetic:'/rɪˈzɪljənt/', partOfSpeech:'adjective', meaning:'تاب‌آور، انعطاف‌پذیر', example:'A resilient learner recovers quickly from setbacks.', exampleTranslation:'یک یادگیرنده تاب‌آور سریع به مسیر برمی‌گردد.', synonyms:'adaptable, tough', antonyms:'fragile', front:'Resilient', back:'تاب‌آور', tags:['english','academic'], note:'', starred:false, flagged:false, suspended:false, deletedAt:null, srs:srs0() },
+        { id:'c10', deckId:'deck-en', type:'vocab', word:'Empirical', phonetic:'/ɪmˈpɪrɪkəl/', partOfSpeech:'adjective', meaning:'تجربی، مبتنی بر آزمایش', example:'Supported by empirical evidence.', exampleTranslation:'پشتیبانی‌شده با شواهد تجربی.', synonyms:'experimental', antonyms:'theoretical', front:'Empirical', back:'تجربی', tags:['research','english'], note:'', starred:false, flagged:false, suspended:false, deletedAt:null, srs:srs0() }
+      ],
+      reviewLogs: [],
+      focusLogs: [],
+      events: [],
+      mindmaps: [
+        { id:'mm-1', title:'Human Body / بدن انسان', markdown:'# Human Body\n## Nervous System\n### Central Nervous System\n- Brain\n- Spinal Cord\n### Peripheral Nervous System\n- Sensory Nerves\n- Motor Nerves\n## Circulatory System\n### Heart\n- Atrium\n- Ventricle', layout:'ltr', updatedAt:now }
+      ],
+      planner: { dailyMinutes:45, studyDays:[0,1,2,3,4,5,6], startHour:'09:00' }
+    };
+  }
+
+  function loadRoot() {
+    try {
+      const raw = localStorage.getItem(ROOT_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && Array.isArray(p.profiles) && p.profiles.length) return p;
+      }
+    } catch (_e) {}
+    const def = makeProfileData('کاربر اصلی', 'fa');
+    return { activeProfileId: def.id, profiles: [def] };
+  }
+
+  let rootState = loadRoot();
+  function cur() { return rootState.profiles.find(p => p.id === rootState.activeProfileId) || rootState.profiles[0]; }
+  function save() {
+    try { localStorage.setItem(ROOT_KEY, JSON.stringify(rootState)); }
+    catch (_e) { toast('خطا در ذخیره‌سازی محلی (Storage full?)', 'danger'); }
+  }
+  function t(k) { const l = cur().settings.lang || 'fa'; return (I18N[l] && I18N[l][k]) || I18N.en[k] || k; }
+
+  // Runtime state
+  let activeView = 'dashboard';
+  let sidebarCollapsed = false;
+  let settingsQuery = '';
+  const study = { deckId:'all', mode:'normal', queue:[], currentId:null, revealed:false, hintOpen:false, mcqPicked:null, tfPicked:null, writeText:'', history:[], sessionDone:0, sessionGood:0, sessionStart:0, cardStart:0, showCurve:false };
+  const deckUI = { view:'grid', search:'', folderId:'all', smart:'', showArchived:false, selectedDeckId:null };
+  const browseUI = { query:'', sort:'front', dir:1, selected:new Set() };
+  const mmUI = { activeId:'', zoom:1, panX:0, panY:0, collapsed:{}, dragging:false, sx:0, sy:0, search:'' };
+  const occUI = { img:'', deckId:'', masks:[], selectedId:null, mode:'hide-one-guess-one', drawing:false, sx:0, sy:0, temp:null, preview:false };
+  const calUI = { offset:0, selected:todayStr() };
+  const impUI = { step:1, raw:'', parsed:[], deckId:'', dupMode:'skip', format:'' };
+  const aiUI = { tab:'prompts', prompt:'', status:'', suggestions:[] };
+  const examUI = { active:false, deckId:'all', count:5, questions:[], answers:{}, submitted:false, idx:0 };
+  const pomoUI = { mode:'work', workMin:25, shortMin:5, longMin:15, sec:1500, running:false, tid:null, deckId:'' };
+  const leitnerUI = { selectedBox:0 };
+
+  function applyAppearance() {
+    const s = cur().settings;
+    const html = document.documentElement;
+    html.setAttribute('data-theme', s.theme || 'midnight-dark');
+    html.setAttribute('data-density', s.density || 'normal');
+    html.setAttribute('data-anim', s.animations ? 'on' : 'off');
+    html.setAttribute('lang', s.lang || 'fa');
+    html.setAttribute('dir', s.lang === 'en' ? 'ltr' : 'rtl');
+    html.style.setProperty('--font-size', `${Number(s.fontSize)||14}px`);
+    html.style.setProperty('--line-height', `${Number(s.lineHeight)||1.55}`);
+    html.style.setProperty('--radius', `${Number(s.radius)||10}px`);
+    if (s.customColors) {
+      if (s.customColors.primary) html.style.setProperty('--primary', s.customColors.primary);
+      if (s.customColors.accent) html.style.setProperty('--accent', s.customColors.accent);
+      if (s.customColors.bg) html.style.setProperty('--bg', s.customColors.bg);
+      if (s.customColors.surface) html.style.setProperty('--surface', s.customColors.surface);
+      if (s.customColors.text) html.style.setProperty('--text', s.customColors.text);
+    } else {
+      ['--primary','--accent','--bg','--surface','--text'].forEach(k => html.style.removeProperty(k));
+    }
+    document.getElementById('appShell').classList.toggle('sidebar-collapsed', sidebarCollapsed);
+    document.getElementById('brandSub').textContent = t('brandSub');
+    document.getElementById('langToggleBtn').textContent = t('langBtn');
+    document.getElementById('searchPlaceholderTxt').textContent = t('searchPh');
+    document.getElementById('quickAddBtn').innerHTML = `${I.plus} <span>${t('quickAdd')}</span>`;
+    document.getElementById('quickStudyBtn').innerHTML = `${I.study} <span>${t('startStudy')}</span>`;
+    document.getElementById('profileNameLbl').textContent = cur().name;
+    document.getElementById('profileAvatar').textContent = cur().avatar;
+    document.getElementById('envBadge').textContent = (window.memoraAPI && window.memoraAPI.isElectron) ? t('desktop') : t('offline');
+  }
+
+  function toast(msg, type='info') {
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.textContent = msg;
+    document.getElementById('toastRoot').appendChild(el);
+    setTimeout(() => el.remove(), 3400);
+  }
+
+  async function notify(title, body) {
+    if (!cur().settings.notificationsEnabled) return;
+    try {
+      if (window.memoraAPI && typeof window.memoraAPI.notify === 'function') { await window.memoraAPI.notify(title, body); return; }
+      if ('Notification' in window && Notification.permission === 'granted') { new Notification(title, { body }); return; }
+    } catch (_e) {}
+    toast(`${title}: ${body}`, 'warning');
+  }
+
+  function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
+  function openModal({ title, bodyHtml, footHtml='', large=false, onMount=null }) {
+    const r = document.getElementById('modalRoot');
+    r.innerHTML = `<div class="modal-backdrop" id="mBack"><div class="modal ${large?'modal-lg':''}">
+      <div class="modal-head"><span>${escapeHtml(title)}</span><button class="btn btn-icon btn-ghost" id="mClose">${I.close}</button></div>
+      <div class="modal-body">${bodyHtml}</div>${footHtml?`<div class="modal-foot">${footHtml}</div>`:''}</div></div>`;
+    r.querySelector('#mClose').addEventListener('click', closeModal);
+    r.querySelector('#mBack').addEventListener('click', e => { if (e.target.id==='mBack') closeModal(); });
+    if (onMount) onMount(r);
+  }
+  function confirmBox(msg, onOk) {
+    openModal({
+      title: cur().settings.lang==='fa'?'تأیید':'Confirm',
+      bodyHtml: `<p style="margin:4px 0;">${escapeHtml(msg)}</p>`,
+      footHtml: `<button class="btn" id="cbNo">${t('cancel')}</button><button class="btn btn-danger" id="cbYes">${t('del')}</button>`,
+      onMount: r => { r.querySelector('#cbNo').onclick = closeModal; r.querySelector('#cbYes').onclick = () => { closeModal(); onOk(); }; }
+    });
+  }
+
+  // ---------- Scheduling Engine (FSRS + 7-Box Leitner + SM-2) ----------
+  function getDeck(id) { return cur().decks.find(d => d.id===id); }
+  function getAlgoForDeck(deck) {
+    if (!deck) return cur().settings.defaultAlgo || 'fsrs';
+    if (deck.algoOverride) return deck.algoOverride;
+    const fld = cur().folders.find(f => f.id === deck.folderId);
+    if (fld && fld.inheritedAlgo) return fld.inheritedAlgo;
+    return cur().settings.defaultAlgo || 'fsrs';
+  }
+  function getAlgoForCard(card) { return getAlgoForDeck(getDeck(card.deckId)); }
+
+  function calcRetrievability(srs, atDaysElapsed=null) {
+    const S = Number(srs.stability || 0);
+    if (S <= 0) return null;
+    const elapsed = atDaysElapsed !== null ? atDaysElapsed : (srs.lastReview ? Math.max(0, (Date.now()-srs.lastReview)/MS_DAY) : 0);
+    return Math.pow(1 + elapsed / (9 * S), -1);
+  }
+
+  function scheduleCard(card, rating, algoForce=null) {
+    const now = Date.now();
+    const s = { ...card.srs };
+    const p = cur().settings;
+    const deck = getDeck(card.deckId);
+    const algo = algoForce || getAlgoForCard(card);
+    const maxInt = Math.max(7, Number(p.maxInterval)||365);
+    const targetR = Math.min(0.97, Math.max(0.7, Number(deck?.desiredRetention || p.desiredRetention || 0.9)));
+
+    if (algo === 'leitner') {
+      const n = Math.min(10, Math.max(3, Number(p.leitnerBoxCount)||7));
+      const arr = Array.isArray(p.leitnerIntervals) && p.leitnerIntervals.length>=n ? p.leitnerIntervals : [1,2,4,8,15,30,60,90,120,180];
+      let box = Math.min(n, Math.max(1, s.box || 1));
+      if (rating === 1) { box = 1; s.lapses = (s.lapses||0)+1; s.state = 'relearning'; s.interval = 0; s.due = now + 60000; }
+      else {
+        if (rating === 3) box = Math.min(n, box + 1);
+        else if (rating === 4) box = Math.min(n, box + 2);
+        s.interval = Math.min(maxInt, arr[box-1] || arr[arr.length-1]);
+        s.reps = (s.reps||0)+1;
+        s.state = 'review';
+        s.due = now + s.interval * MS_DAY;
+      }
+      s.box = box; s.lastReview = now;
+      return s;
+    }
+
+    if (algo === 'sm2') {
+      let ease = s.ease || 2.5, reps = s.reps || 0, intv = s.interval || 0;
+      if (rating === 1) { reps=0; intv=0; ease=Math.max(1.3, ease-0.2); s.lapses=(s.lapses||0)+1; s.state='relearning'; }
+      else if (rating === 2) { intv = reps===0 ? 1 : Math.max(1, Math.round(intv*1.2)); ease=Math.max(1.3, ease-0.15); reps++; s.state='review'; }
+      else if (rating === 3) { intv = reps===0 ? 1 : reps===1 ? 6 : Math.max(1, Math.round(intv*ease)); reps++; s.state='review'; }
+      else { intv = reps===0 ? 4 : Math.max(2, Math.round(intv*ease*1.3)); ease=Math.min(3.5, ease+0.15); reps++; s.state='review'; }
+      intv = Math.min(maxInt, intv);
+      s.ease = Number(ease.toFixed(2)); s.reps = reps; s.interval = intv;
+      s.box = Math.min(7, Math.max(1, intv>=60?7:intv>=30?6:intv>=15?5:intv>=8?4:intv>=4?3:intv>=1?2:1));
+      s.due = intv===0 ? now+60000 : now+intv*MS_DAY;
+      s.lastReview = now;
+      return s;
+    }
+
+    // FSRS (Stability, Difficulty, Retrievability)
+    let D = Math.min(10, Math.max(1, s.difficulty || 5));
+    let S = Number(s.stability || 0);
+    const R = calcRetrievability(s) ?? 0.9;
+    const factor = 9 * (1/targetR - 1);
+    if (rating === 1) {
+      D = Math.min(10, D + 0.85);
+      S = Math.max(0.4, S>0 ? S*0.35 : 0.4);
+      s.lapses = (s.lapses||0)+1; s.reps = 0; s.interval = 0; s.state = 'relearning';
+      s.due = now + 60000;
+    } else {
+      if (S === 0) {
+        S = rating===2 ? 0.5 : rating===3 ? 1.0 : 4.0;
+        D = rating===2 ? Math.min(10, D+0.35) : rating===3 ? D : Math.max(1, D-0.6);
+      } else {
+        const growth = Math.exp(0.55) * (11-D) * Math.pow(S,-0.15) * (Math.exp(0.6*(1-R))-1+0.38);
+        S = Math.max(0.5, S * (1 + growth*0.45) * (rating===2?0.82:1) * (rating===4?1.35:1));
+        D = Math.min(10, Math.max(1, D + (rating===2?0.35:rating===3?-0.1:-0.55)));
+      }
+      const days = Math.min(maxInt, Math.max(1, Math.round(S * factor)));
+      s.interval = days; s.reps = (s.reps||0)+1; s.state = days>=1 ? 'review' : 'learning';
+      s.due = rating===2 && s.reps===1 ? now + 600000 : now + days * MS_DAY;
+    }
+    s.stability = Number(S.toFixed(2)); s.difficulty = Number(D.toFixed(2));
+    s.box = Math.min(7, Math.max(1, s.interval>=60?7:s.interval>=30?6:s.interval>=15?5:s.interval>=8?4:s.interval>=4?3:s.interval>=1?2:1));
+    s.lastReview = now;
+    return s;
+  }
+
+  function fmtInterval(srs) {
+    if (!srs || srs.interval===0) return cur().settings.lang==='fa' ? '۱ دقیقه' : '1 min';
+    const d = srs.interval;
+    if (d===1) return cur().settings.lang==='fa' ? '۱ روز' : '1 day';
+    if (d<30) return cur().settings.lang==='fa' ? `${toDigits(d)} روز` : `${d} days`;
+    const mo = (d/30).toFixed(1);
+    return cur().settings.lang==='fa' ? `${toDigits(mo)} ماه` : `${mo} mo`;
+  }
+
+  function liveCards() {
+    const activeDeckIds = new Set(cur().decks.filter(d => !d.deletedAt && !d.archived).map(d => d.id));
+    return cur().cards.filter(c => !c.deletedAt && activeDeckIds.has(c.deckId));
+  }
+  function isDue(c) {
+    if (c.suspended || c.deletedAt) return false;
+    const end = new Date(); end.setHours(23,59,59,999);
+    return (c.srs?.due || 0) <= end.getTime();
+  }
+  function deckStats(deckId) {
+    const cs = cur().cards.filter(c => c.deckId===deckId && !c.deletedAt && !c.suspended);
+    return {
+      total: cs.length,
+      due: cs.filter(isDue).length,
+      fresh: cs.filter(c => (c.srs?.reps||0)===0 && (c.srs?.lapses||0)===0).length,
+      learning: cs.filter(c => c.srs?.state==='learning' || c.srs?.state==='relearning').length,
+      mastered: cs.filter(c => (c.srs?.interval||0)>=15).length
+    };
+  }
+  function globalStats() {
+    const cs = liveCards().filter(c => !c.suspended);
+    const logs = cur().reviewLogs;
+    const tStr = todayStr();
+    const todayLogs = logs.filter(l => l.date === tStr);
+    const passed = logs.filter(l => l.rating >= 2).length;
+    const logDates = new Set(logs.map(l => l.date));
+    let streak = 0; const d = new Date();
+    if (!logDates.has(todayStr(d))) d.setDate(d.getDate()-1);
+    while (logDates.has(todayStr(d))) { streak++; d.setDate(d.getDate()-1); }
+    const totalStudySec = Math.round(todayLogs.reduce((a,b) => a + (b.responseMs||4000), 0) / 1000);
+    return {
+      totalCards: cs.length,
+      due: cs.filter(isDue).length,
+      fresh: cs.filter(c => (c.srs?.reps||0)===0 && (c.srs?.lapses||0)===0).length,
+      learning: cs.filter(c => c.srs?.state==='learning' || c.srs?.state==='relearning').length,
+      doneToday: todayLogs.length,
+      studyMinToday: Math.max(todayLogs.length ? 1 : 0, Math.round(totalStudySec/60)),
+      totalReviews: logs.length,
+      retention: logs.length ? Math.round((passed/logs.length)*100) : null,
+      streak
+    };
+  }
+
+  function speak(text, lang=null) {
+    if (!cur().settings.plugins.tts || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text||'').replace(/\{\{c\d+::(.*?)\}\}/g,'$1'));
+      u.rate = Number(cur().settings.ttsRate)||1;
+      u.lang = lang || cur().settings.ttsLang || 'en-US';
+      window.speechSynthesis.speak(u);
+    } catch (_e) {}
+  }
+
+  function dlFile(name, content, mime) {
+    const blob = new Blob([content], { type: mime }), url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  // ---------- Sidebar ----------
+  function renderSidebar() {
+    const pl = cur().settings.plugins;
+    const gs = globalStats();
+    const groups = [
+      { label:t('gCore'), items:[
+        { id:'dashboard', ic:'dashboard', tx:t('dashboard') },
+        { id:'study', ic:'study', tx:t('study'), bd: gs.due || '' },
+        { id:'decks', ic:'decks', tx:t('decks'), bd: cur().decks.filter(d=>!d.deletedAt&&!d.archived).length },
+        { id:'browse', ic:'browse', tx:t('browse') },
+        { id:'leitner', ic:'leitner', tx:t('leitner') },
+        { id:'import', ic:'import', tx:t('import') }
+      ]},
+      { label:t('gTools'), items:[
+        pl.ai && { id:'ai', ic:'ai', tx:t('ai') },
+        pl.mindmaps && { id:'mindmaps', ic:'mindmaps', tx:t('mindmaps') },
+        pl.occlusion && { id:'occlusion', ic:'occlusion', tx:t('occlusion') },
+        pl.calendar && { id:'calendar', ic:'calendar', tx:t('calendar') },
+        pl.planner && { id:'planner', ic:'planner', tx:t('planner') },
+        { id:'stats', ic:'stats', tx:t('stats') }
+      ].filter(Boolean)},
+      { label:t('gExtra'), items:[
+        pl.exam && { id:'exam', ic:'exam', tx:t('exam') },
+        pl.pomodoro && { id:'pomodoro', ic:'pomodoro', tx:t('pomodoro') },
+        pl.gamification && cur().settings.gamificationEnabled && { id:'achievements', ic:'trophy', tx:t('achievements') },
+        { id:'plugins', ic:'plugins', tx:t('plugins') },
+        { id:'trash', ic:'trash', tx:t('trash') },
+        { id:'settings', ic:'settings', tx:t('settings') }
+      ].filter(Boolean)}
+    ];
+    const nav = document.getElementById('sidebarNav');
+    nav.innerHTML = groups.map(g => `<div class="nav-group"><div class="nav-label">${escapeHtml(g.label)}</div>
+      ${g.items.map(it => `<button class="nav-item ${activeView===it.id?'active':''}" data-nav="${it.id}">
+        ${I[it.ic]}<span>${escapeHtml(it.tx)}</span>
+        ${it.bd!==undefined && it.bd!=='' ? `<span class="nav-badge ltr">${toDigits(it.bd)}</span>`:''}
+      </button>`).join('')}</div>`).join('');
+    nav.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => { navigate(b.dataset.nav); document.getElementById('sidebar').classList.remove('open'); });
+    document.getElementById('topbarTitle').textContent = t(activeView);
+  }
+  function navigate(v) {
+    activeView = v;
+    if (v==='study' && study.queue.length===0) buildQueue(study.deckId, study.mode);
+    render();
+  }
+
+  // ---------- Study Engine ----------
+  function buildQueue(deckId='all', mode='normal') {
+    study.deckId = deckId; study.mode = mode; study.revealed = false; study.hintOpen = false;
+    study.mcqPicked = null; study.tfPicked = null; study.writeText = ''; study.showCurve = false;
+    if (!study.sessionStart) study.sessionStart = Date.now();
+    let pool = liveCards().filter(c => !c.suspended);
+    if (deckId !== 'all') pool = pool.filter(c => c.deckId === deckId);
+    if (mode === 'normal' || mode === 'reverse' || mode === 'write') pool = pool.filter(isDue);
+    else if (mode === 'difficult') pool = pool.filter(c => (c.srs?.lapses||0)>0 || (c.srs?.difficulty||5)>=6 || c.flagged);
+    else if (mode === 'favorites') pool = pool.filter(c => c.starred);
+    else if (mode === 'quiz') { const m = pool.filter(c => c.type==='mcq' || c.type==='tf'); pool = m.length?m:pool; }
+    else if (mode === 'random') pool = [...pool].sort(() => Math.random()-0.5);
+    study.queue = pool.map(c => c.id);
+    study.currentId = study.queue[0] || null;
+    study.cardStart = Date.now();
+  }
+  function startStudy(deckId='all', mode='normal') {
+    study.history = []; study.sessionDone = 0; study.sessionGood = 0; study.sessionStart = Date.now();
+    buildQueue(deckId, mode); activeView = 'study'; render();
+  }
+  function rateCard(rating) {
+    const card = cur().cards.find(c => c.id === study.currentId);
+    if (!card) return;
+    const isPractice = study.mode === 'cram' || study.mode === 'random';
+    const prevSrs = { ...card.srs };
+    const prevQueue = [...study.queue];
+    const logId = uid('log');
+    const respMs = Math.max(500, Date.now() - (study.cardStart || Date.now()));
+    if (!isPractice) {
+      card.srs = scheduleCard(card, rating);
+      cur().reviewLogs.push({ id:logId, cardId:card.id, deckId:card.deckId, rating, date:todayStr(), ts:Date.now(), responseMs:respMs, algo:getAlgoForCard(card) });
+    }
+    study.history.push({ cardId:card.id, prevSrs, prevQueue, logId: isPractice?null:logId });
+    study.sessionDone++; if (rating>=2) study.sessionGood++;
+    study.queue.shift();
+    if (rating === 1) study.queue.splice(Math.min(2, study.queue.length), 0, card.id);
+    study.currentId = study.queue[0] || null;
+    study.revealed = false; study.hintOpen = false; study.mcqPicked = null; study.tfPicked = null; study.writeText = ''; study.cardStart = Date.now();
+    save(); render();
+  }
+  function undoReview() {
+    const last = study.history.pop(); if (!last) return;
+    const c = cur().cards.find(x => x.id===last.cardId); if (c) c.srs = last.prevSrs;
+    if (last.logId) cur().reviewLogs = cur().reviewLogs.filter(l => l.id !== last.logId);
+    study.queue = last.prevQueue; study.currentId = study.queue[0] || null;
+    study.revealed = false; study.sessionDone = Math.max(0, study.sessionDone-1);
+    save(); render(); toast(cur().settings.lang==='fa'?'آخرین مرور بازگردانده شد':'Last review undone');
+  }
+
+  // ---------- DASHBOARD (matching 34.txt wireframe) ----------
+  function renderDashboard(root) {
+    const gs = globalStats();
+    const goal = Math.max(1, Number(cur().settings.dailyGoal)||25);
+    const pct = Math.min(100, Math.round((gs.doneToday/goal)*100));
+    const hr = new Date().getHours();
+    const greet = cur().settings.lang==='fa'
+      ? (hr<12?'صبح بخیر':hr<17?'روز بخیر':'عصر بخیر')
+      : (hr<12?'Good Morning':hr<17?'Good Afternoon':'Good Evening');
+    const now = new Date();
+    const j = g2j(now.getFullYear(), now.getMonth()+1, now.getDate());
+    const dateLbl = cur().settings.calendarMode==='jalali'
+      ? `${toDigits(j[2])} ${J_MONTHS[j[1]-1]} ${toDigits(j[0])}`
+      : now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+
+    const days = [];
+    for (let i=6; i>=0; i--) {
+      const d = new Date(); d.setDate(d.getDate()-i); const k = todayStr(d);
+      days.push({ k, c: cur().reviewLogs.filter(l=>l.date===k).length, lbl: d.toLocaleDateString(cur().settings.lang==='fa'?'fa-IR':'en-US',{weekday:'short'}) });
+    }
+    const maxD = Math.max(4, ...days.map(x=>x.c));
+
+    // Heatmap
+    const map = {}; cur().reviewLogs.forEach(l => map[l.date]=(map[l.date]||0)+1);
+    const cols = []; const st = new Date(); st.setDate(st.getDate()-83);
+    for (let w=0; w<12; w++) {
+      let cells = '';
+      for (let d=0; d<7; d++) {
+        const dt = new Date(st); dt.setDate(st.getDate()+w*7+d); const k = todayStr(dt), c = map[k]||0;
+        const op = c===0?0:c<3?0.35:c<8?0.68:1;
+        cells += `<div class="heatmap-cell" title="${k}: ${c}" style="${c?`background:var(--primary);opacity:${op};`:''}"></div>`;
+      }
+      cols.push(`<div class="heatmap-col">${cells}</div>`);
+    }
+
+    const decks = cur().decks.filter(d=>!d.deletedAt&&!d.archived);
+    const upcoming = cur().decks.filter(d=>!d.deletedAt && d.examDate).sort((a,b)=>a.examDate.localeCompare(b.examDate));
+
+    root.innerHTML = `
+      <div class="card mb-3 flex items-center justify-between wrap gap-3">
+        <div>
+          <div style="font-size:20px;font-weight:700;">${greet}، ${escapeHtml(cur().name)}</div>
+          <div class="card-sub">${dateLbl} • ${cur().settings.lang==='fa'?'بیایید امروز حافظه شما را تقویت کنیم.':"Let's strengthen your memory today."}</div>
+        </div>
+        <div class="flex items-center gap-2 wrap">
+          <span class="badge badge-warning ltr" style="font-size:13px;padding:5px 12px;">${toDigits(gs.streak)} ${cur().settings.lang==='fa'?'روز متوالی':'Day Streak'}</span>
+          <button class="btn btn-primary btn-lg" id="dashStartBtn">${I.study} ${t('startStudy')}</button>
+        </div>
+      </div>
+
+      <div class="grid grid-4 mb-3">
+        <div class="kpi"><div class="kpi-label">${cur().settings.lang==='fa'?'موعد امروز':'Due Today'}</div><div class="kpi-val ltr" style="color:var(--warning);">${toDigits(gs.due)}</div><div class="kpi-meta">${cur().settings.lang==='fa'?'کارت جدید':'New'}: ${toDigits(gs.fresh)}</div></div>
+        <div class="kpi"><div class="kpi-label">${cur().settings.lang==='fa'?'مرور شده امروز':'Reviewed Today'}</div><div class="kpi-val ltr" style="color:var(--success);">${toDigits(gs.doneToday)}</div><div class="kpi-meta">${cur().settings.lang==='fa'?'هدف روزانه':'Goal'}: ${toDigits(goal)}</div></div>
+        <div class="kpi"><div class="kpi-label">${cur().settings.lang==='fa'?'زمان مطالعه امروز':'Study Time'}</div><div class="kpi-val ltr" style="color:var(--accent);">${toDigits(gs.studyMinToday)} min</div><div class="kpi-meta">${cur().settings.lang==='fa'?'در حال یادگیری':'Learning'}: ${toDigits(gs.learning)}</div></div>
+        <div class="kpi"><div class="kpi-label">${cur().settings.lang==='fa'?'نرخ یادآوری واقعی':'Actual Retention'}</div><div class="kpi-val ltr" style="color:var(--primary);">${gs.retention===null?t('dataInsuff'):toDigits(gs.retention)+'%'}</div><div class="kpi-meta">${toDigits(gs.totalReviews)} ${cur().settings.lang==='fa'?'ثبت مرور':'reviews logged'}</div></div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="flex justify-between items-center mb-2" style="font-size:13px;"><strong>${cur().settings.lang==='fa'?'پیشرفت امروز':'Today\'s Progress'}</strong><span class="ltr"><strong>${toDigits(pct)}%</strong> (${toDigits(gs.doneToday)}/${toDigits(goal)})</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;"></div></div>
+      </div>
+
+      <div class="grid grid-3 mb-3">
+        <div class="card span-2">
+          <div class="card-title"><span>${cur().settings.lang==='fa'?'برنامه امروز':'Today\'s Schedule'}</span><button class="btn btn-sm" id="dashGoLeitner">${I.leitner} ${t('leitner')}</button></div>
+          <div class="flex-col gap-2">
+            ${decks.map(d => {
+              const st = deckStats(d.id); const estMin = Math.max(1, Math.round((st.due*12)/60));
+              return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                  <span class="deck-dot" style="background:${escapeHtml(d.color)};"></span>
+                  <div style="min-width:0;">
+                    <div dir="auto" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(d.name)}</div>
+                    <div class="card-sub ltr">${st.due} due • ${st.fresh} new • ~${st.due?estMin:0} min • ${getAlgoForDeck(d).toUpperCase()}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  ${d.recommendedTime?`<span class="badge ltr">${d.recommendedTime}</span>`:''}
+                  <button class="btn btn-primary btn-sm" data-ds="${d.id}">${I.study}</button>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">${cur().settings.lang==='fa'?'رویدادها و امتحانات نزدیک':'Upcoming Exams'}</div>
+          ${upcoming.length ? upcoming.map(d => `<div style="padding:8px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;">
+            <strong dir="auto">${escapeHtml(d.name)}</strong><div class="card-sub ltr">${d.examDate}</div></div>`).join('')
+            : `<div class="empty-state" style="padding:20px 8px;">${cur().settings.lang==='fa'?'هنوز تاریخ امتحانی برای دک‌ها ثبت نشده است.':'No exam dates set yet.'}</div>`}
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-title"><span>${cur().settings.lang==='fa'?'فعالیت هفتگی':'Weekly Activity'}</span><span class="card-sub ltr">${days.reduce((a,b)=>a+b.c,0)} reviews</span></div>
+          <svg width="100%" height="150" viewBox="0 0 420 150">${days.map((d,i)=>{
+            const bw=38, x=18+i*56, h=Math.round((d.c/maxD)*96), y=118-h;
+            return `<rect x="${x}" y="22" width="${bw}" height="96" rx="4" fill="var(--surface-2)" stroke="var(--border)"/>
+              <rect x="${x}" y="${y}" width="${bw}" height="${Math.max(0,h)}" rx="4" fill="${d.c?'var(--primary)':'transparent'}"/>
+              <text x="${x+19}" y="${Math.max(15,y-5)}" text-anchor="middle" fill="var(--text-muted)" font-size="11">${d.c}</text>
+              <text x="${x+19}" y="138" text-anchor="middle" fill="var(--text-dim)" font-size="11">${escapeHtml(d.lbl)}</text>`;
+          }).join('')}</svg>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Study Heatmap (12 Weeks)</span></div>
+          <div class="heatmap-grid mt-2">${cols.join('')}</div>
+          <div class="card-sub mt-3">${cur().settings.lang==='fa'?'محاسبه‌شده صرفاً از تاریخچه واقعی reviewLogs.':'Strictly from real reviewLogs.'}</div>
+        </div>
+      </div>`;
+
+    root.querySelector('#dashStartBtn').onclick = () => startStudy('all','normal');
+    root.querySelector('#dashGoLeitner').onclick = () => navigate('leitner');
+    root.querySelectorAll('[data-ds]').forEach(b => b.onclick = () => startStudy(b.dataset.ds,'normal'));
+  }
+
+  // ---------- STUDY SESSION (matching 34.txt wireframe) ----------
+  function renderStudy(root) {
+    const card = cur().cards.find(c => c.id === study.currentId);
+    const activeDecks = cur().decks.filter(d => !d.deletedAt && !d.archived);
+    const modeList = [['normal','Normal'],['quiz','Quiz / MCQ'],['write','Type Answer'],['reverse','Reverse'],['random','Random Practice'],['difficult','Difficult'],['favorites','Favorites'],['cram','Cram']];
+    const animCls = cur().settings.animations && cur().settings.studyAnim!=='instant' ? `anim-${cur().settings.studyAnim}` : '';
+
+    const head = `<div class="card mb-3 flex items-center justify-between wrap gap-2">
+      <div class="flex items-center gap-2 wrap">
+        <select class="select" id="stDeck" style="width:auto;min-width:170px;">
+          <option value="all">${cur().settings.lang==='fa'?'همه دسته‌ها':'All Decks'}</option>
+          ${activeDecks.map(d=>`<option value="${d.id}" ${study.deckId===d.id?'selected':''}>${escapeHtml(d.name)}</option>`).join('')}
+        </select>
+        <select class="select" id="stMode" style="width:auto;">
+          ${modeList.map(([v,l])=>`<option value="${v}" ${study.mode===v?'selected':''}>${l}</option>`).join('')}
+        </select>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="badge ltr">${study.sessionDone} / ${study.sessionDone + study.queue.length}</span>
+        <button class="btn btn-sm" id="stUndo" ${study.history.length?'':'disabled'}>${I.undo} Undo</button>
+      </div>
+    </div>`;
+
+    if (!card) {
+      const elapsedSec = Math.max(0, Math.round((Date.now()-(study.sessionStart||Date.now()))/1000));
+      root.innerHTML = `<div class="study-stage">${head}<div class="card empty-state">
+        <h3 style="margin:0 0 8px;">${study.sessionDone ? (cur().settings.lang==='fa'?'جلسه مطالعه پایان یافت!':'Session Complete!') : (cur().settings.lang==='fa'?'کارت سررسیدی وجود ندارد':'All caught up!')}</h3>
+        ${study.sessionDone ? `<p class="ltr">${study.sessionDone} reviewed • ${study.sessionGood} passed • ${Math.floor(elapsedSec/60)}m ${elapsedSec%60}s</p>` : ''}
+        <div class="flex justify-center gap-2 mt-3">
+          <button class="btn btn-primary" id="stCram">Cram Mode</button>
+          <button class="btn" id="stDash">${t('dashboard')}</button>
+        </div></div></div>`;
+      bindSt(root);
+      root.querySelector('#stCram').onclick = () => startStudy(study.deckId,'cram');
+      root.querySelector('#stDash').onclick = () => navigate('dashboard');
+      return;
+    }
+
+    const deck = getDeck(card.deckId);
+    const algo = getAlgoForCard(card);
+    const isRev = study.mode === 'reverse';
+    const pct = Math.round((study.sessionDone / Math.max(1, study.sessionDone + study.queue.length)) * 100);
+    const dSt = deckStats(card.deckId);
+
+    let frontHtml = '';
+    if (card.type === 'occlusion' && card.image) {
+      frontHtml = `<div dir="auto" style="text-align:center;font-weight:600;margin-bottom:8px;">${sanitizeSafeHtml(card.front)}</div>
+        <div class="occ-stage" style="min-height:180px;"><div class="occ-wrapper"><img src="${card.image}" alt="Occlusion">
+        ${(card.masks||[]).map((m,i)=>{
+          const show = study.revealed;
+          return `<div class="occ-rect ${show?'revealed':(m.target?'active-q':'')}" style="left:${m.x}%;top:${m.y}%;width:${m.w}%;height:${m.h}%;">${show?escapeHtml(m.label||`#${i+1}`):`? ${i+1}`}</div>`;
+        }).join('')}</div></div>`;
+    } else if (card.type === 'cloze') {
+      const txt = escapeHtml(card.front).replace(/\{\{c\d+::(.*?)\}\}/g, (_m,a) => study.revealed ? `<span class="cloze-revealed">${a}</span>` : `<span class="cloze-blank">[...]</span>`);
+      frontHtml = `<div class="flashcard-front" dir="auto">${txt}</div>`;
+    } else if (card.type === 'vocab') {
+      frontHtml = `<div style="text-align:center;">
+        <div class="flashcard-front" dir="auto" style="font-size:28px;padding-bottom:2px;">${escapeHtml(isRev?card.meaning:card.word)}</div>
+        ${!isRev && card.phonetic ? `<div class="ltr mono" style="color:var(--accent);">${escapeHtml(card.phonetic)} ${card.partOfSpeech?`<span class="badge">${escapeHtml(card.partOfSpeech)}</span>`:''}</div>`:''}
+        ${!isRev && card.example ? `<div class="mt-2 ltr" style="color:var(--text-muted);font-size:14px;">${escapeHtml(card.example)} <button class="btn btn-icon btn-ghost btn-sm" id="exSpeakBtn" style="display:inline-flex;">${I.volume}</button></div>`:''}
+      </div>`;
+    } else if (card.type === 'formula') {
+      frontHtml = `<div class="flashcard-front" dir="auto">${sanitizeSafeHtml(card.front)}</div>${study.revealed && card.formula ? `<div style="text-align:center;"><span class="formula-box">${escapeHtml(card.formula)}</span></div>`:''}`;
+    } else if (card.type === 'code') {
+      frontHtml = `<div class="flashcard-front" dir="auto">${sanitizeSafeHtml(card.front)}</div>${card.code?`<div class="code-box mt-2">${escapeHtml(card.code)}</div>`:''}`;
+    } else {
+      frontHtml = `<div class="flashcard-front" dir="auto">${sanitizeSafeHtml(isRev?(card.back||card.front):card.front)}</div>`;
+    }
+
+    let extraHtml = '';
+    if (card.type === 'mcq' && Array.isArray(card.options)) {
+      extraHtml = `<div class="flex-col gap-2 mt-2">${card.options.map((o,idx)=>{
+        const cls = study.mcqPicked!==null ? (idx===Number(card.answerIndex)?'correct':idx===study.mcqPicked?'wrong':'') : '';
+        return `<button class="mcq-option ${cls}" data-mcq="${idx}"><span class="badge ltr">${idx+1}</span><span dir="auto">${escapeHtml(o)}</span></button>`;
+      }).join('')}</div>`;
+    } else if (card.type === 'tf') {
+      const cT = study.tfPicked!==null ? (card.answerBool===true?'correct':study.tfPicked===true?'wrong':'') : '';
+      const cF = study.tfPicked!==null ? (card.answerBool===false?'correct':study.tfPicked===false?'wrong':'') : '';
+      extraHtml = `<div class="grid grid-2 mt-2"><button class="mcq-option ${cT}" data-tf="true">True / صحیح</button><button class="mcq-option ${cF}" data-tf="false">False / غلط</button></div>`;
+    } else if (study.mode === 'write' && !study.revealed) {
+      extraHtml = `<div class="mt-2"><input class="input" id="writeIn" dir="auto" placeholder="پاسخ را تایپ کنید..." value="${escapeHtml(study.writeText)}"></div>`;
+    }
+
+    let backHtml = '';
+    if (study.revealed) {
+      if (card.type === 'vocab') {
+        backHtml = `<div class="flashcard-back ${animCls}" dir="auto">
+          <div style="font-size:20px;font-weight:700;text-align:center;">${escapeHtml(isRev?card.word:card.meaning)}</div>
+          ${card.exampleTranslation?`<div class="mt-2" style="text-align:center;color:var(--text-muted);">${escapeHtml(card.exampleTranslation)}</div>`:''}
+          ${(card.synonyms||card.antonyms)?`<div class="flex justify-center gap-2 wrap mt-3">${card.synonyms?`<span class="badge badge-success">Syn: ${escapeHtml(card.synonyms)}</span>`:''}${card.antonyms?`<span class="badge badge-danger">Ant: ${escapeHtml(card.antonyms)}</span>`:''}</div>`:''}
+        </div>`;
+      } else {
+        backHtml = `<div class="flashcard-back ${animCls}" dir="auto">${sanitizeSafeHtml(isRev?card.front:card.back)}${card.note?`<div class="mt-2 card-sub" style="padding:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;">${escapeHtml(card.note)}</div>`:''}</div>`;
+      }
+    }
+
+    // Forgetting curve preview (ONLY for FSRS with stability > 0)
+    let curveHtml = '';
+    if (study.showCurve) {
+      if (algo === 'fsrs' && (card.srs?.stability||0) > 0) {
+        const pts = []; for (let d=0; d<=14; d++) pts.push({ d, r: calcRetrievability(card.srs, d) });
+        const poly = pts.map(p => `${24+p.d*24},${100 - Math.round(p.r*80)}`).join(' ');
+        curveHtml = `<div class="card mt-2" style="background:var(--surface-2);"><div class="card-sub mb-2">Estimated Recall Probability (FSRS • S=${card.srs.stability}d • تخمینی)</div>
+          <svg width="100%" height="115" viewBox="0 0 380 115"><line x1="24" y1="20" x2="360" y2="20" stroke="var(--border)" stroke-dasharray="3 3"/><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${poly}"/><text x="24" y="110" fill="var(--text-dim)" font-size="10">0d</text><text x="355" y="110" text-anchor="end" fill="var(--text-dim)" font-size="10">14d</text></svg></div>`;
+      } else {
+        curveHtml = `<div class="card mt-2 card-sub" style="background:var(--surface-2);">${algo==='leitner' ? `Leitner Box ${card.srs.box||1}/${cur().settings.leitnerBoxCount} — بدون منحنی تخمینی جعلی.` : t('dataInsuff')}</div>`;
+      }
+    }
+
+    root.innerHTML = `<div class="study-stage">
+      ${head}
+      <div class="progress-bar mb-2"><div class="progress-fill" style="width:${pct}%;"></div></div>
+      <div class="flex justify-center gap-3 mb-3 card-sub ltr"><span>New: ${dSt.fresh}</span><span>Learning: ${dSt.learning}</span><span>Review: ${dSt.due}</span></div>
+      <div class="flashcard ${animCls}">
+        <div class="flex items-center justify-between wrap gap-2">
+          <div class="flex items-center gap-2 wrap">
+            <span class="badge badge-primary" dir="auto">${escapeHtml(deck?.name||'')}</span>
+            <span class="badge ltr">${algo.toUpperCase()} • B${card.srs.box||1}</span>
+            ${(card.tags||[]).map(tg=>`<span class="badge">#${escapeHtml(tg)}</span>`).join('')}
+          </div>
+          <div class="flex items-center gap-1">
+            ${cur().settings.plugins.tts?`<button class="btn btn-icon btn-sm" id="stSpeak" title="Speak (R)">${I.volume}</button>`:''}
+            <button class="btn btn-icon btn-sm ${card.starred?'btn-warning':''}" id="stStar" title="Favorite (F)">${I.star}</button>
+            <button class="btn btn-icon btn-sm ${card.flagged?'btn-danger':''}" id="stFlag">${I.flag}</button>
+            <button class="btn btn-icon btn-sm" id="stEdit" title="Edit (E)">${I.edit}</button>
+            <button class="btn btn-sm" id="stCurve">Curve</button>
+          </div>
+        </div>
+        <div>${frontHtml}${extraHtml}${study.hintOpen && card.hint?`<div class="mt-2 badge badge-warning" dir="auto">Hint: ${escapeHtml(card.hint)}</div>`:''}${backHtml}</div>
+        <div class="flex items-center justify-between wrap gap-2" style="font-size:11px;color:var(--text-dim);">
+          <div class="flex gap-2">
+            ${card.hint?`<button class="btn btn-sm btn-ghost" id="stHintBtn">Hint (H)</button>`:''}
+            <button class="btn btn-sm btn-ghost" id="stSuspend">Suspend</button>
+          </div>
+          <span class="ltr">Space • 1-4 • R • E • F • H • Ctrl+Z</span>
+        </div>
+      </div>
+      ${curveHtml}
+      <div class="mt-3">${!study.revealed
+        ? `<button class="btn btn-primary btn-lg" id="stReveal" style="width:100%;">${t('reveal')} (Space)</button>`
+        : `<div class="rate-grid">
+            <button class="rate-btn again" data-r="1"><strong>${t('again')}</strong><span class="ltr">1 · ${fmtInterval(scheduleCard(card,1,algo))}</span></button>
+            <button class="rate-btn hard" data-r="2"><strong>${t('hard')}</strong><span class="ltr">2 · ${fmtInterval(scheduleCard(card,2,algo))}</span></button>
+            <button class="rate-btn good" data-r="3"><strong>${t('good')}</strong><span class="ltr">3 · ${fmtInterval(scheduleCard(card,3,algo))}</span></button>
+            <button class="rate-btn easy" data-r="4"><strong>${t('easy')}</strong><span class="ltr">4 · ${fmtInterval(scheduleCard(card,4,algo))}</span></button>
+          </div>`}</div>
+    </div>`;
+
+    bindSt(root);
+    const rv = root.querySelector('#stReveal'); if (rv) rv.onclick = () => { study.revealed = true; render(); };
+    root.querySelectorAll('[data-r]').forEach(b => b.onclick = () => rateCard(Number(b.dataset.r)));
+    root.querySelectorAll('[data-mcq]').forEach(b => b.onclick = () => { study.mcqPicked = Number(b.dataset.mcq); study.revealed = true; render(); });
+    root.querySelectorAll('[data-tf]').forEach(b => b.onclick = () => { study.tfPicked = b.dataset.tf==='true'; study.revealed = true; render(); });
+    const wi = root.querySelector('#writeIn'); if (wi) wi.oninput = e => study.writeText = e.target.value;
+    const sp = root.querySelector('#stSpeak'); if (sp) sp.onclick = () => speak(card.type==='vocab'?card.word:(study.revealed?card.back:card.front), card.type==='vocab'?'en-US':(cur().settings.lang==='fa'?'fa-IR':'en-US'));
+    const ex = root.querySelector('#exSpeakBtn'); if (ex) ex.onclick = () => speak(card.example, 'en-US');
+    root.querySelector('#stStar').onclick = () => { card.starred = !card.starred; save(); render(); };
+    root.querySelector('#stFlag').onclick = () => { card.flagged = !card.flagged; save(); render(); };
+    root.querySelector('#stEdit').onclick = () => openCardModal(card.deckId, card);
+    root.querySelector('#stCurve').onclick = () => { study.showCurve = !study.showCurve; render(); };
+    const hb = root.querySelector('#stHintBtn'); if (hb) hb.onclick = () => { study.hintOpen = !study.hintOpen; render(); };
+    root.querySelector('#stSuspend').onclick = () => { card.suspended = true; study.queue.shift(); study.currentId = study.queue[0]||null; study.revealed=false; save(); render(); };
+  }
+  function bindSt(root) {
+    const ds = root.querySelector('#stDeck'), ms = root.querySelector('#stMode'), ub = root.querySelector('#stUndo');
+    if (ds) ds.onchange = () => startStudy(ds.value, study.mode);
+    if (ms) ms.onchange = () => startStudy(study.deckId, ms.value);
+    if (ub) ub.onclick = undoReview;
+  }
+
+  // ---------- 7-BOX LEITNER VISUAL (matching 34.txt wireframe) ----------
+  function renderLeitner(root) {
+    const n = Math.min(10, Math.max(3, Number(cur().settings.leitnerBoxCount)||7));
+    const intervals = cur().settings.leitnerIntervals || [1,2,4,8,15,30,60];
+    const cs = liveCards().filter(c => !c.suspended);
+    const total = cs.length, dueAll = cs.filter(isDue).length, mastered = cs.filter(c => (c.srs?.box||1)>=Math.min(n,7)).length;
+    const boxes = [];
+    for (let i=1; i<=n; i++) {
+      const bcs = cs.filter(c => Math.min(n, Math.max(1, c.srs?.box||1))===i);
+      boxes.push({ num:i, total:bcs.length, due:bcs.filter(isDue).length, intv:intervals[i-1]||60, cards:bcs });
+    }
+    const selBox = boxes.find(b => b.num === leitnerUI.selectedBox);
+    const cardBoxHtml = b => `<div class="leitner-box ${leitnerUI.selectedBox===b.num?'active':''}" data-lb="${b.num}">
+      <div class="leitner-title ltr">BOX ${b.num}</div>
+      <div class="leitner-num ltr">${toDigits(b.total)}</div>
+      <div class="leitner-lbl ltr">${b.intv}d • ${b.due} due</div></div>`;
+
+    root.innerHTML = `<div class="card mb-3">
+      <div class="card-title"><span>LEITNER ${n}-BOX SYSTEM</span>
+        <div class="flex gap-2 items-center">
+          <span class="badge ltr">Total: ${total}</span>
+          <span class="badge badge-warning ltr">Due: ${dueAll}</span>
+          <span class="badge badge-success ltr">Mastered: ${mastered}</span>
+        </div>
+      </div>
+      <div class="leitner-wrap">${boxes.slice(0,4).map(cardBoxHtml).join('')}</div>
+      ${boxes.length>4 ? `<div class="leitner-row-2">${boxes.slice(4).map(cardBoxHtml).join('')}</div>`:''}
+      <div class="mt-3 flex justify-center gap-2"><button class="btn btn-primary" id="lStartBtn">${I.study} ${t('startStudy')}</button></div>
+    </div>
+    ${selBox ? `<div class="card"><div class="card-title"><span>Box ${selBox.num} (${selBox.total} cards)</span><button class="btn btn-sm" id="lCloseBox">${t('close')}</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Front</th><th>Back</th><th>Interval</th></tr></thead><tbody>
+        ${selBox.cards.length ? selBox.cards.map(c=>`<tr><td dir="auto">${escapeHtml((c.word||c.front).slice(0,60))}</td><td dir="auto">${escapeHtml((c.meaning||c.back).slice(0,60))}</td><td class="ltr">${fmtInterval(c.srs)}</td></tr>`).join('') : '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);">Empty</td></tr>'}
+      </tbody></table></div></div>` : ''}`;
+
+    root.querySelectorAll('[data-lb]').forEach(el => el.onclick = () => { leitnerUI.selectedBox = Number(el.dataset.lb); renderLeitner(root); });
+    const cl = root.querySelector('#lCloseBox'); if (cl) cl.onclick = () => { leitnerUI.selectedBox = 0; renderLeitner(root); };
+    root.querySelector('#lStartBtn').onclick = () => startStudy('all','normal');
+  }
+
+  // ---------- DECKS, FOLDERS & SMART DECKS (with Drag & Drop) ----------
+  function renderDecks(root) {
+    const q = normalizeFa(deckUI.search);
+    let decks = cur().decks.filter(d => !d.deletedAt && (deckUI.showArchived ? d.archived : !d.archived));
+    if (deckUI.folderId !== 'all') decks = decks.filter(d => d.folderId === deckUI.folderId);
+    if (q) decks = decks.filter(d => normalizeFa(d.name+' '+d.description).includes(q));
+
+    const smartCounts = {
+      hard: liveCards().filter(c => (c.srs?.lapses||0)>0 || (c.srs?.difficulty||5)>=6).length,
+      fav: liveCards().filter(c => c.starred).length,
+      flagged: liveCards().filter(c => c.flagged).length,
+      due: liveCards().filter(isDue).length
+    };
+
+    root.innerHTML = `<div class="card mb-3 flex items-center justify-between wrap gap-2">
+      <div class="flex items-center gap-2 wrap">
+        <input class="input" id="dkSearch" style="width:190px;" placeholder="${t('searchPh')}" value="${escapeHtml(deckUI.search)}">
+        <select class="select" id="dkView" style="width:auto;">
+          <option value="grid" ${deckUI.view==='grid'?'selected':''}>Grid</option>
+          <option value="list" ${deckUI.view==='list'?'selected':''}>List</option>
+        </select>
+        <label class="flex items-center gap-1" style="font-size:12px;"><input type="checkbox" id="dkArch" ${deckUI.showArchived?'checked':''}><span>Archived</span></label>
+      </div>
+      <div class="flex gap-2"><button class="btn btn-sm" id="dkAddFld">${I.folder} Folder</button><button class="btn btn-primary btn-sm" id="dkAdd">${I.plus} Deck</button></div>
+    </div>
+
+    <div class="flex gap-2 wrap mb-3">
+      <span class="folder-drop ${deckUI.folderId==='all'?'badge-primary':''}" data-fld="all">All Folders</span>
+      ${cur().folders.map(f=>`<span class="folder-drop" data-fld="${f.id}" data-drop-fld="${f.id}"><span class="deck-dot" style="background:${escapeHtml(f.color)};"></span>${escapeHtml(f.name)} (${f.inheritedAlgo.toUpperCase()})</span>`).join('')}
+    </div>
+
+    <div class="card mb-3"><div class="card-title">Smart Decks (Dynamic, Zero Duplicates)</div>
+      <div class="flex gap-2 wrap">
+        <button class="btn btn-sm" data-smart="due">Due Now (${smartCounts.due})</button>
+        <button class="btn btn-sm" data-smart="difficult">Difficult / Leeches (${smartCounts.hard})</button>
+        <button class="btn btn-sm" data-smart="favorites">Favorites (${smartCounts.fav})</button>
+      </div>
+    </div>
+
+    <div class="${deckUI.view==='grid'?'grid grid-3':'flex-col gap-2'}">
+      ${decks.map(d => {
+        const st = deckStats(d.id); const pct = st.total ? Math.round((st.mastered/st.total)*100) : 0;
+        return `<div class="deck-card" draggable="true" data-drag-deck="${d.id}">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2" style="min-width:0;"><span class="deck-dot" style="background:${escapeHtml(d.color)};"></span><strong dir="auto" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(d.name)}</strong></div>
+            <button class="btn btn-icon btn-ghost btn-sm ${d.favorite?'btn-warning':''}" data-fav="${d.id}">${I.star}</button>
+          </div>
+          <div class="card-sub" dir="auto">${escapeHtml(d.description||'')}</div>
+          <div class="flex gap-2 wrap"><span class="badge badge-primary">${getAlgoForDeck(d).toUpperCase()}</span><span class="badge ${st.due?'badge-warning':'badge-success'} ltr">${st.due} due</span><span class="badge ltr">${st.total} cards</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${escapeHtml(d.color)};"></div></div>
+          <div class="flex justify-between gap-2">
+            <button class="btn btn-primary btn-sm" data-st="${d.id}">${I.study} Study</button>
+            <div class="flex gap-1">
+              <button class="btn btn-icon btn-sm" data-ed="${d.id}">${I.settings}</button>
+              <button class="btn btn-icon btn-sm" data-dup="${d.id}">${I.copy}</button>
+              <button class="btn btn-icon btn-sm" data-del="${d.id}">${I.trash}</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+
+    root.querySelector('#dkSearch').oninput = e => { deckUI.search = e.target.value; renderDecks(root); };
+    root.querySelector('#dkView').onchange = e => { deckUI.view = e.target.value; renderDecks(root); };
+    root.querySelector('#dkArch').onchange = e => { deckUI.showArchived = e.target.checked; renderDecks(root); };
+    root.querySelector('#dkAddFld').onclick = () => openFolderModal();
+    root.querySelector('#dkAdd').onclick = () => openDeckModal(null);
+    root.querySelectorAll('[data-fld]').forEach(el => el.onclick = () => { deckUI.folderId = el.dataset.fld; renderDecks(root); });
+    root.querySelectorAll('[data-smart]').forEach(el => el.onclick = () => startStudy('all', el.dataset.smart==='due'?'normal':el.dataset.smart));
+    root.querySelectorAll('[data-st]').forEach(el => el.onclick = () => startStudy(el.dataset.st,'normal'));
+    root.querySelectorAll('[data-fav]').forEach(el => el.onclick = () => { const d=getDeck(el.dataset.fav); d.favorite=!d.favorite; save(); render(); });
+    root.querySelectorAll('[data-ed]').forEach(el => el.onclick = () => openDeckModal(getDeck(el.dataset.ed)));
+    root.querySelectorAll('[data-dup]').forEach(el => el.onclick = () => {
+      const s=getDeck(el.dataset.dup); const nd={...s, id:uid('deck'), name:s.name+' (Copy)'}; cur().decks.push(nd);
+      cur().cards.filter(c=>c.deckId===s.id&&!c.deletedAt).forEach(c=>cur().cards.push({...c, id:uid('c'), deckId:nd.id, srs:{...c.srs}}));
+      save(); render(); toast('Deck duplicated','success');
+    });
+    root.querySelectorAll('[data-del]').forEach(el => el.onclick = () => {
+      const d=getDeck(el.dataset.del);
+      confirmBox(`Move "${d.name}" to Trash?`, () => { d.deletedAt = Date.now(); cur().cards.filter(c=>c.deckId===d.id).forEach(c=>c.deletedAt=Date.now()); save(); render(); });
+    });
+
+    // Drag & Drop deck onto folder pill
+    root.querySelectorAll('[data-drag-deck]').forEach(el => {
+      el.ondragstart = e => { e.dataTransfer.setData('text/plain', el.dataset.dragDeck); el.classList.add('dragging'); };
+      el.ondragend = () => el.classList.remove('dragging');
+    });
+    root.querySelectorAll('[data-drop-fld]').forEach(el => {
+      el.ondragover = e => { e.preventDefault(); el.classList.add('drag-over'); };
+      el.ondragleave = () => el.classList.remove('drag-over');
+      el.ondrop = e => {
+        e.preventDefault(); el.classList.remove('drag-over');
+        const did = e.dataTransfer.getData('text/plain');
+        const d = getDeck(did); if (d) { d.folderId = el.dataset.dropFld; save(); render(); toast('Deck moved','success'); }
+      };
+    });
+  }
+
+  function openFolderModal() {
+    openModal({
+      title:'New Folder',
+      bodyHtml:`<div class="field"><label class="field-label">Folder Name</label><input class="input" id="fn"></div>
+        <div class="grid grid-2"><div class="field"><label class="field-label">Color</label><input class="input" type="color" id="fc" value="#818CF8" style="height:38px;padding:3px;"></div>
+        <div class="field"><label class="field-label">Inherited Algorithm</label><select class="select" id="fa"><option value="fsrs">FSRS</option><option value="leitner">Leitner</option><option value="sm2">SM-2</option></select></div></div>`,
+      footHtml:`<button class="btn" id="fcx">${t('cancel')}</button><button class="btn btn-primary" id="fsv">${t('save')}</button>`,
+      onMount:r=>{ r.querySelector('#fcx').onclick=closeModal; r.querySelector('#fsv').onclick=()=>{ const n=r.querySelector('#fn').value.trim(); if(!n) return; cur().folders.push({id:uid('fld'),name:n,color:r.querySelector('#fc').value,inheritedAlgo:r.querySelector('#fa').value}); save(); closeModal(); render(); }; }
+    });
+  }
+
+  function openDeckModal(deck) {
+    openModal({
+      title: deck ? 'Deck Settings' : 'New Deck',
+      bodyHtml:`<div class="grid grid-2"><div class="field"><label class="field-label">Name</label><input class="input" id="dn" value="${escapeHtml(deck?.name||'')}"></div>
+        <div class="field"><label class="field-label">Folder</label><select class="select" id="df"><option value="">—</option>${cur().folders.map(f=>`<option value="${f.id}" ${deck?.folderId===f.id?'selected':''}>${escapeHtml(f.name)}</option>`).join('')}</select></div></div>
+        <div class="field"><label class="field-label">Description</label><input class="input" id="dd" value="${escapeHtml(deck?.description||'')}"></div>
+        <div class="grid grid-3"><div class="field"><label class="field-label">Algo (Override)</label><select class="select" id="da"><option value="">Inherit</option><option value="fsrs" ${deck?.algoOverride==='fsrs'?'selected':''}>FSRS</option><option value="leitner" ${deck?.algoOverride==='leitner'?'selected':''}>Leitner</option><option value="sm2" ${deck?.algoOverride==='sm2'?'selected':''}>SM-2</option></select></div>
+        <div class="field"><label class="field-label">Color</label><input class="input" type="color" id="dc" value="${escapeHtml(deck?.color||'#818CF8')}" style="height:38px;padding:3px;"></div>
+        <div class="field"><label class="field-label">Retention</label><input class="input" type="number" step="0.01" min="0.7" max="0.97" id="dr" value="${deck?.desiredRetention??0.9}"></div></div>
+        <div class="grid grid-2"><div class="field"><label class="field-label">Exam Date</label><input class="input" type="date" id="de" value="${escapeHtml(deck?.examDate||'')}"></div>
+        <div class="field"><label class="field-label">Reminder (HH:MM)</label><input class="input" type="time" id="drm" value="${escapeHtml(deck?.reminderTime||'')}"></div></div>`,
+      footHtml:`<button class="btn" id="dcx">${t('cancel')}</button><button class="btn btn-primary" id="dsv">${t('save')}</button>`,
+      onMount:r=>{ r.querySelector('#dcx').onclick=closeModal; r.querySelector('#dsv').onclick=()=>{
+        const name=r.querySelector('#dn').value.trim(); if(!name) return;
+        const p={ name, folderId:r.querySelector('#df').value, description:r.querySelector('#dd').value.trim(), algoOverride:r.querySelector('#da').value, color:r.querySelector('#dc').value, desiredRetention:Number(r.querySelector('#dr').value)||0.9, examDate:r.querySelector('#de').value, reminderTime:r.querySelector('#drm').value };
+        if(deck) Object.assign(deck,p); else cur().decks.push({id:uid('deck'),favorite:false,archived:false,deletedAt:null,newPerDay:15,reviewPerDay:60,...p});
+        save(); closeModal(); render();
+      }; }
+    });
+  }
+
+  function openCardModal(deckId, card=null) {
+    openModal({
+      title: card ? 'Edit Card' : 'Create Card', large:true,
+      bodyHtml:`<div class="grid grid-2">
+          <div class="field"><label class="field-label">Deck</label><select class="select" id="cd">${cur().decks.filter(d=>!d.deletedAt).map(d=>`<option value="${d.id}" ${(card?.deckId||deckId)===d.id?'selected':''}>${escapeHtml(d.name)}</option>`).join('')}</select></div>
+          <div class="field"><label class="field-label">Type</label><select class="select" id="ct"><option value="basic" ${(card?.type||'basic')==='basic'?'selected':''}>Basic</option><option value="cloze" ${card?.type==='cloze'?'selected':''}>Cloze</option><option value="mcq" ${card?.type==='mcq'?'selected':''}>MCQ</option><option value="tf" ${card?.type==='tf'?'selected':''}>True / False</option><option value="vocab" ${card?.type==='vocab'?'selected':''}>Vocabulary</option><option value="formula" ${card?.type==='formula'?'selected':''}>Formula</option><option value="code" ${card?.type==='code'?'selected':''}>Code</option></select></div>
+        </div>
+        <div class="field"><label class="field-label">Front</label><textarea class="textarea" id="cf" dir="auto" style="min-height:66px;">${escapeHtml(card?.front||'')}</textarea></div>
+        <div class="field"><label class="field-label">Back</label><textarea class="textarea" id="cb" dir="auto" style="min-height:66px;">${escapeHtml(card?.back||'')}</textarea></div>
+        <div class="field" id="cvoc" style="display:${card?.type==='vocab'?'block':'none'};"><div class="grid grid-2"><input class="input" id="cword" placeholder="Word" value="${escapeHtml(card?.word||'')}"><input class="input" id="cipa" placeholder="/IPA/" value="${escapeHtml(card?.phonetic||'')}"><input class="input" id="cex" placeholder="Example" value="${escapeHtml(card?.example||'')}"><input class="input" id="cextr" placeholder="Example Translation" value="${escapeHtml(card?.exampleTranslation||'')}"></div></div>
+        <div class="field" id="cform" style="display:${card?.type==='formula'?'block':'none'};"><input class="input ltr mono" id="cfrm" placeholder="σ = F / A₀" value="${escapeHtml(card?.formula||'')}"></div>
+        <div class="field" id="ccod" style="display:${card?.type==='code'?'block':'none'};"><textarea class="textarea ltr mono" id="ccode">${escapeHtml(card?.code||'')}</textarea></div>
+        <div class="grid grid-2"><div class="field"><label class="field-label">Hint</label><input class="input" id="ch" dir="auto" value="${escapeHtml(card?.hint||'')}"></div><div class="field"><label class="field-label">Tags</label><input class="input" id="ctg" value="${escapeHtml((card?.tags||[]).join(', '))}"></div></div>`,
+      footHtml:`<button class="btn" id="ccx">${t('cancel')}</button><button class="btn btn-primary" id="csv">${t('save')}</button>`,
+      onMount:r=>{
+        const tp=r.querySelector('#ct');
+        tp.onchange=()=>{ r.querySelector('#cvoc').style.display=tp.value==='vocab'?'block':'none'; r.querySelector('#cform').style.display=tp.value==='formula'?'block':'none'; r.querySelector('#ccod').style.display=tp.value==='code'?'block':'none'; };
+        r.querySelector('#ccx').onclick=closeModal;
+        r.querySelector('#csv').onclick=()=>{
+          const type=tp.value, front=r.querySelector('#cf').value.trim(), back=r.querySelector('#cb').value.trim();
+          if(!front && type!=='vocab') return;
+          const p={ deckId:r.querySelector('#cd').value, type, front:front||r.querySelector('#cword').value.trim(), back, hint:r.querySelector('#ch').value.trim(), tags:r.querySelector('#ctg').value.split(',').map(x=>x.trim()).filter(Boolean) };
+          if(type==='vocab'){ p.word=r.querySelector('#cword').value.trim()||p.front; p.phonetic=r.querySelector('#cipa').value.trim(); p.meaning=back; p.example=r.querySelector('#cex').value.trim(); p.exampleTranslation=r.querySelector('#cextr').value.trim(); }
+          if(type==='formula') p.formula=r.querySelector('#cfrm').value.trim();
+          if(type==='code') p.code=r.querySelector('#ccode').value;
+          if(card) Object.assign(card,p); else cur().cards.push({id:uid('c'),note:'',starred:false,flagged:false,suspended:false,deletedAt:null,srs:{due:Date.now()-1000,interval:0,ease:2.5,reps:0,lapses:0,stability:0,difficulty:5,box:1,lastReview:0,state:'new'},...p});
+          save(); closeModal(); render(); toast('Card saved','success');
+        };
+      }
+    });
+  }
+
+  // ---------- CARD BROWSER & ADVANCED SEARCH (with Persian Normalization) ----------
+  function filterBrowserCards(query) {
+    let cs = liveCards();
+    const tokens = String(query||'').trim().split(/\s+/).filter(Boolean);
+    tokens.forEach(tok => {
+      const m = tok.match(/^(deck|tag|is|lapses|interval):(.+)$/i);
+      if (m) {
+        const k = m[1].toLowerCase(), v = normalizeFa(m[2]);
+        if (k==='deck') cs = cs.filter(c => normalizeFa(getDeck(c.deckId)?.name||'').includes(v));
+        else if (k==='tag') cs = cs.filter(c => (c.tags||[]).some(tg => normalizeFa(tg).includes(v)));
+        else if (k==='is') {
+          if (v==='due') cs = cs.filter(isDue);
+          else if (v==='new') cs = cs.filter(c => (c.srs?.reps||0)===0);
+          else if (v==='suspended') cs = cs.filter(c => c.suspended);
+          else if (v==='favorite') cs = cs.filter(c => c.starred);
+        } else if (k==='lapses' && v.startsWith('>')) cs = cs.filter(c => (c.srs?.lapses||0) > Number(v.slice(1)));
+        else if (k==='interval' && v.startsWith('>')) cs = cs.filter(c => (c.srs?.interval||0) > Number(v.slice(1)));
+      } else {
+        const nq = normalizeFa(tok);
+        cs = cs.filter(c => normalizeFa(`${c.front} ${c.back} ${c.note||''} ${(c.tags||[]).join(' ')}`).includes(nq));
+      }
+    });
+    return cs;
+  }
+
+  function renderBrowse(root) {
+    const cs = filterBrowserCards(browseUI.query);
+    root.innerHTML = `<div class="card mb-3 flex items-center justify-between wrap gap-2">
+      <input class="input" id="brQ" style="flex:1;min-width:220px;" placeholder="deck:English tag:english is:due lapses:>0 interval:>5 ..." value="${escapeHtml(browseUI.query)}">
+      <div class="flex gap-2">
+        <span class="badge ltr">${cs.length} cards</span>
+        <button class="btn btn-sm" id="brBulkDel" ${browseUI.selected.size?'':'disabled'}>Delete (${browseUI.selected.size})</button>
+        <button class="btn btn-primary btn-sm" id="brAdd">${I.plus} New</button>
+      </div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th></th><th>Front</th><th>Back</th><th>Deck</th><th>Type</th><th>Box</th><th>Intv</th><th>Lapses</th><th></th></tr></thead>
+      <tbody>${cs.map(c=>`<tr>
+        <td><input type="checkbox" data-bsel="${c.id}" ${browseUI.selected.has(c.id)?'checked':''}></td>
+        <td dir="auto">${escapeHtml((c.word||c.front).slice(0,52))}</td>
+        <td dir="auto">${escapeHtml((c.meaning||c.back).slice(0,52))}</td>
+        <td dir="auto">${escapeHtml(getDeck(c.deckId)?.name||'')}</td>
+        <td><span class="badge">${c.type}</span></td>
+        <td class="ltr">B${c.srs.box||1}</td>
+        <td class="ltr">${fmtInterval(c.srs)}</td>
+        <td class="ltr">${c.srs.lapses||0}</td>
+        <td><div class="flex gap-1"><button class="btn btn-icon btn-sm" data-bspk="${c.id}">${I.volume}</button><button class="btn btn-icon btn-sm" data-bed="${c.id}">${I.edit}</button></div></td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+    root.querySelector('#brQ').oninput = e => { browseUI.query = e.target.value; renderBrowse(root); };
+    root.querySelector('#brAdd').onclick = () => openCardModal(cur().decks[0]?.id);
+    root.querySelectorAll('[data-bsel]').forEach(el => el.onchange = () => { el.checked?browseUI.selected.add(el.dataset.bsel):browseUI.selected.delete(el.dataset.bsel); renderBrowse(root); });
+    root.querySelectorAll('[data-bed]').forEach(el => el.onclick = () => { const c=cur().cards.find(x=>x.id===el.dataset.bed); if(c) openCardModal(c.deckId,c); });
+    root.querySelectorAll('[data-bspk]').forEach(el => el.onclick = () => { const c=cur().cards.find(x=>x.id===el.dataset.bspk); if(c) speak(c.front); });
+    root.querySelector('#brBulkDel').onclick = () => confirmBox(`Move ${browseUI.selected.size} cards to Trash?`, () => {
+      browseUI.selected.forEach(id => { const c=cur().cards.find(x=>x.id===id); if(c) c.deletedAt=Date.now(); });
+      browseUI.selected.clear(); save(); renderBrowse(root);
+    });
+  }
+
+  // ---------- IMPORT / EXPORT (.memora + 34.txt JSON schema) ----------
+  function parseImport(raw) {
+    const txt = String(raw||'').trim(); if (!txt) return { fmt:'empty', items:[] };
+    if (txt.startsWith('{') || txt.startsWith('[')) {
+      try {
+        const j = JSON.parse(txt);
+        const arr = Array.isArray(j) ? j : (j.cards || []);
+        return {
+          fmt: j.format==='memora-package' ? 'MEMORA Package' : 'JSON (34.txt Schema)',
+          items: arr.map(c => ({
+            type: c.type||'basic', front: String(c.front||c.question||c.q||''), back: String(c.back||c.answer||c.a||''),
+            hint: c.hint||'', example: c.example||'', exampleTranslation: c.example_translation||'',
+            phonetic: c.pronunciation||'', tags: Array.isArray(c.tags)?c.tags:[]
+          })).filter(x=>x.front)
+        };
+      } catch (_e) {}
+    }
+    const items = [];
+    const mdCards = txt.split(/^##\s+/m).filter(s => s.includes('**Front:**'));
+    if (mdCards.length) {
+      mdCards.forEach(blk => {
+        const f=(blk.match(/\*\*Front:\*\*\s*(.+)/)||[])[1]||'', b=(blk.match(/\*\*Back:\*\*\s*(.+)/)||[])[1]||'';
+        const ex=(blk.match(/\*\*Example:\*\*\s*(.+)/)||[])[1]||'', tg=(blk.match(/\*\*Tags:\*\*\s*(.+)/)||[])[1]||'';
+        if (f) items.push({ type:'basic', front:f.trim(), back:b.trim(), example:ex.trim(), tags:tg.split(',').map(x=>x.trim()).filter(Boolean) });
+      });
+      if (items.length) return { fmt:'Markdown Cards', items };
+    }
+    const qaRe = /(?:^|\n)\s*(?:Front|Question|Q|سوال)\s*[:\-]\s*(.+?)\s*\n\s*(?:Back|Answer|A|پاسخ)\s*[:\-]\s*([\s\S]*?)(?=(?:\n\s*(?:Front|Question|Q|سوال)\s*[:\-])|$)/gi;
+    let m; while ((m=qaRe.exec(txt))!==null) items.push({ type:'basic', front:m[1].trim(), back:m[2].trim(), tags:[] });
+    if (items.length) return { fmt:'Q:/A: Text', items };
+    txt.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l => {
+      const sep = l.includes('\t')?'\t':l.includes('|')?'|':l.includes('::')?'::':l.includes(';')?';':',';
+      const parts = l.split(sep);
+      if (parts.length>=2) { const f=parts[0].replace(/^"|"$/g,'').trim(), b=parts.slice(1).join(sep).replace(/^"|"$/g,'').trim(); if(f && normalizeFa(f)!=='front') items.push({ type:'basic', front:f, back:b, tags:[] }); }
+    });
+    return { fmt:'Delimited (CSV/TSV/Pipe/::)', items };
+  }
+
+  function renderImport(root) {
+    if (!impUI.deckId && cur().decks[0]) impUI.deckId = cur().decks[0].id;
+    const exist = new Set(cur().cards.filter(c=>c.deckId===impUI.deckId&&!c.deletedAt).map(c=>normalizeFa(c.front)));
+    root.innerHTML = `<div class="grid grid-2 mb-3">
+      <div class="card">
+        <div class="card-title"><span>Smart Import Wizard</span><span class="badge badge-accent">${impUI.format||'Auto-detect'}</span></div>
+        <div class="field"><label class="field-label">Target Deck</label><select class="select" id="imDeck">${cur().decks.filter(d=>!d.deletedAt).map(d=>`<option value="${d.id}" ${impUI.deckId===d.id?'selected':''}>${escapeHtml(d.name)}</option>`).join('')}</select></div>
+        <div class="field"><textarea class="textarea mono" id="imRaw" style="min-height:170px;" placeholder="JSON (34.txt) | Markdown | Q:/A: | Pipe | :: | CSV | TSV">${escapeHtml(impUI.raw)}</textarea></div>
+        <div class="flex justify-between items-center wrap gap-2">
+          <select class="select" id="imDup" style="width:auto;"><option value="skip" ${impUI.dupMode==='skip'?'selected':''}>Duplicates: Skip</option><option value="replace" ${impUI.dupMode==='replace'?'selected':''}>Duplicates: Replace</option><option value="keep" ${impUI.dupMode==='keep'?'selected':''}>Duplicates: Keep Both</option></select>
+          <button class="btn btn-primary btn-sm" id="imParse">Validate & Preview</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Export & Native .memora Package</div>
+        <div class="grid grid-2 gap-2">
+          <button class="btn btn-primary" id="exMemora">Export .memora Bundle</button>
+          <button class="btn" id="exJson">Export JSON (34.txt)</button>
+          <button class="btn" id="exCsv">Export CSV</button>
+          <button class="btn" id="exMd">Export Markdown</button>
+        </div>
+        <div class="mt-4"><label class="btn btn-sm" style="cursor:pointer;">Restore .memora / JSON Backup<input type="file" id="imFile" accept=".memora,.json" class="hidden"></label></div>
+      </div>
+    </div>
+    ${impUI.parsed.length ? `<div class="card"><div class="card-title"><span>Preview (${impUI.parsed.length})</span><button class="btn btn-primary btn-sm" id="imCommit">Confirm Import</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Type</th><th>Front</th><th>Back</th><th>Status</th></tr></thead><tbody>
+      ${impUI.parsed.map(it=>`<tr><td><span class="badge">${it.type}</span></td><td dir="auto">${escapeHtml(it.front)}</td><td dir="auto">${escapeHtml(it.back)}</td><td>${exist.has(normalizeFa(it.front))?'<span class="badge badge-warning">Duplicate</span>':'<span class="badge badge-success">New</span>'}</td></tr>`).join('')}
+      </tbody></table></div></div>`:''}`;
+
+    root.querySelector('#imDeck').onchange = e => { impUI.deckId = e.target.value; renderImport(root); };
+    root.querySelector('#imRaw').oninput = e => impUI.raw = e.target.value;
+    root.querySelector('#imDup').onchange = e => impUI.dupMode = e.target.value;
+    root.querySelector('#imParse').onclick = () => { const res = parseImport(impUI.raw); impUI.format = res.fmt; impUI.parsed = res.items; renderImport(root); toast(`${res.items.length} cards parsed (${res.fmt})`); };
+    const cm = root.querySelector('#imCommit'); if (cm) cm.onclick = () => {
+      let added = 0;
+      impUI.parsed.forEach(it => {
+        const dup = cur().cards.find(c => c.deckId===impUI.deckId && !c.deletedAt && normalizeFa(c.front)===normalizeFa(it.front));
+        if (dup && impUI.dupMode==='skip') return;
+        if (dup && impUI.dupMode==='replace') { Object.assign(dup, it); added++; return; }
+        cur().cards.push({ id:uid('c'), deckId:impUI.deckId, type:it.type||'basic', front:it.front, back:it.back, hint:it.hint||'', example:it.example||'', exampleTranslation:it.exampleTranslation||'', phonetic:it.phonetic||'', word:it.type==='vocab'?it.front:'', meaning:it.type==='vocab'?it.back:'', tags:it.tags||['imported'], note:'', starred:false, flagged:false, suspended:false, deletedAt:null, srs:{due:Date.now()-1000,interval:0,ease:2.5,reps:0,lapses:0,stability:0,difficulty:5,box:1,lastReview:0,state:'new'} });
+        added++;
+      });
+      impUI.parsed = []; impUI.raw = ''; save(); renderImport(root); toast(`${added} cards imported`,'success');
+    };
+    root.querySelector('#exMemora').onclick = () => dlFile('memora-backup.memora', JSON.stringify({ format:'memora-package', version:'2.0', exportedAt:new Date().toISOString(), profile:cur() }, null, 2), 'application/json');
+    root.querySelector('#exJson').onclick = () => {
+      const dk = getDeck(impUI.deckId);
+      const cs = cur().cards.filter(c=>c.deckId===impUI.deckId&&!c.deletedAt);
+      dlFile('memora-deck.json', JSON.stringify({ version:'1.0', deck:dk?.name||'Deck', source_language:'en-US', target_language:'fa-IR', cards:cs.map(c=>({type:c.type,front:c.front,back:c.back,hint:c.hint||'',example:c.example||'',tags:c.tags||[]})) }, null, 2), 'application/json');
+    };
+    root.querySelector('#exCsv').onclick = () => dlFile('memora-deck.csv', 'front,back,tags\n'+cur().cards.filter(c=>c.deckId===impUI.deckId&&!c.deletedAt).map(c=>`"${(c.front||'').replace(/"/g,'""')}","${(c.back||'').replace(/"/g,'""')}","${(c.tags||[]).join(' ')}"`).join('\n'), 'text/csv');
+    root.querySelector('#exMd').onclick = () => dlFile('memora-deck.md', cur().cards.filter(c=>c.deckId===impUI.deckId&&!c.deletedAt).map((c,i)=>`## Card ${i+1}\n\n**Front:** ${c.front}\n\n**Back:** ${c.back}`).join('\n\n---\n\n'), 'text/markdown');
+    root.querySelector('#imFile').onchange = e => {
+      const f = e.target.files?.[0]; if (!f) return; const r = new FileReader();
+      r.onload = () => {
+        try {
+          const p = JSON.parse(r.result);
+          if (p.format==='memora-package' && p.profile) {
+            const idx = rootState.profiles.findIndex(x=>x.id===cur().id);
+            rootState.profiles[idx] = p.profile; save(); render(); toast('.memora package restored!','success');
+          } else { impUI.raw = r.result; impUI.parsed = parseImport(r.result).items; renderImport(root); }
+        } catch (_e) { toast('Invalid file','danger'); }
+      }; r.readAsText(f);
+    };
+  }
+
+  // ---------- AI ASSISTANT + BUILT-IN 34.txt PROMPT TEMPLATES ----------
+  function renderAI(root) {
+    const ai = cur().settings.ai;
+    root.innerHTML = `<div class="card mb-3 flex gap-2">
+      <button class="btn btn-sm ${aiUI.tab==='prompts'?'btn-primary':''}" id="aiTabP">Prompt Templates (34.txt)</button>
+      <button class="btn btn-sm ${aiUI.tab==='api'?'btn-primary':''}" id="aiTabA">Optional API (OpenAI / Gemini / Ollama)</button>
+    </div>
+    ${aiUI.tab==='prompts' ? `<div class="card">
+      <div class="card-title"><span>پرامپت آماده تولید فلش‌کارت JSON (مطابق 34.txt)</span><button class="btn btn-primary btn-sm" id="copyPromptBtn">${I.copy} کپی پرامپت</button></div>
+      <textarea class="textarea mono" readonly style="min-height:360px;font-size:12px;">${escapeHtml(AI_JSON_PROMPT)}</textarea>
+      <div class="card-sub mt-2">این پرامپت را به همراه جزوه خود به ChatGPT / Gemini بدهید و خروجی JSON را مستقیم در بخش «ورود / خروج داده» وارد کنید.</div>
+    </div>` : `<div class="grid grid-2">
+      <div class="card"><div class="card-title">Optional AI Provider</div>
+        <div class="field"><label class="field-label">Endpoint</label><input class="input ltr" id="aiEp" value="${escapeHtml(ai.endpoint)}"></div>
+        <div class="grid grid-2"><div class="field"><label class="field-label">API Key</label><input class="input ltr" type="password" id="aiKey" value="${escapeHtml(ai.apiKey)}" placeholder="Optional"></div>
+        <div class="field"><label class="field-label">Model</label><input class="input ltr" id="aiMd" value="${escapeHtml(ai.model)}"></div></div>
+        <button class="btn btn-sm" id="aiSave">Save Config</button>
+      </div>
+      <div class="card"><div class="card-title">Generate Cards</div>
+        <textarea class="textarea" id="aiPr" style="min-height:110px;" placeholder="Topic or study text...">${escapeHtml(aiUI.prompt)}</textarea>
+        <div class="flex items-center gap-2 mt-2"><button class="btn btn-primary btn-sm" id="aiGo">${I.ai} Generate</button><span class="card-sub">${escapeHtml(aiUI.status||'Offline-safe')}</span></div>
+      </div>
+    </div>`}`;
+
+    root.querySelector('#aiTabP').onclick = () => { aiUI.tab='prompts'; renderAI(root); };
+    root.querySelector('#aiTabA').onclick = () => { aiUI.tab='api'; renderAI(root); };
+    const cp = root.querySelector('#copyPromptBtn'); if (cp) cp.onclick = () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(AI_JSON_PROMPT).then(()=>toast('پرامپت کپی شد','success')).catch(()=>{});
+      else toast('Select & Ctrl+C');
+    };
+    const sv = root.querySelector('#aiSave'); if (sv) {
+      root.querySelector('#aiEp').oninput = e => ai.endpoint = e.target.value;
+      root.querySelector('#aiKey').oninput = e => ai.apiKey = e.target.value;
+      root.querySelector('#aiMd').oninput = e => ai.model = e.target.value;
+      sv.onclick = () => { save(); toast('Saved','success'); };
+      root.querySelector('#aiPr').oninput = e => aiUI.prompt = e.target.value;
+      root.querySelector('#aiGo').onclick = async () => {
+        if (!ai.apiKey) { aiUI.status = 'No API key — use Prompt Templates offline!'; renderAI(root); return; }
+        if (/^http:\/\/(localhost|127\.0\.0\.1)/i.test(ai.endpoint) && !(window.memoraAPI && window.memoraAPI.isElectron)) {
+          aiUI.status = 'Private localhost works only in installed Windows .exe.'; renderAI(root); return;
+        }
+        try {
+          const r = await fetch(ai.endpoint, { method:'POST', headers:{'Content-Type':'application/json', Authorization:`Bearer ${ai.apiKey}`}, body:JSON.stringify({model:ai.model,messages:[{role:'user',content:AI_JSON_PROMPT+'\n\n'+aiUI.prompt}]}) });
+          const d = await r.json(); const txt = d.choices?.[0]?.message?.content||'';
+          impUI.raw = txt; impUI.parsed = parseImport(txt).items; activeView='import'; render();
+        } catch (err) { aiUI.status = err.message; renderAI(root); }
+      };
+    }
+  }
+
+  // ---------- MIND MAPS (Split Panel Markdown -> Interactive SVG) ----------
+  function parseMdTree(md) {
+    const lines = String(md||'').split('\n').filter(l=>l.trim());
+    const root = { id:'n0', text:'MEMORA', depth:0, children:[] }, stack = [root];
+    lines.forEach((ln, i) => {
+      const hm = ln.trim().match(/^(#{1,4})\s+(.+)$/);
+      const lm = ln.match(/^(\s*)[-*]\s+(.+)$/);
+      if (hm) {
+        const d=hm[1].length, node={id:`n${i+1}`,text:hm[2].trim(),depth:d,children:[]};
+        if (d===1 && root.text==='MEMORA' && !root.children.length) { root.text=node.text; return; }
+        while (stack.length>1 && stack[stack.length-1].depth>=d) stack.pop();
+        stack[stack.length-1].children.push(node); stack.push(node);
+      } else if (lm) {
+        const d = 5 + Math.floor(lm[1].length/2), node={id:`n${i+1}`,text:lm[2].trim(),depth:d,children:[]};
+        stack[stack.length-1].children.push(node);
+      }
+    });
+    return root;
+  }
+  function renderMindMaps(root) {
+    let mp = cur().mindmaps.find(m=>m.id===mmUI.activeId) || cur().mindmaps[0];
+    if (!mp) { mp={id:uid('mm'),title:'Map',markdown:'# Main\n## Sub\n- Leaf',layout:'ltr'}; cur().mindmaps.push(mp); }
+    mmUI.activeId = mp.id;
+    const tree = parseMdTree(mp.markdown);
+    let yCur = 0; const nodes=[], edges=[];
+    const dir = mp.layout==='rtl' ? -1 : 1;
+    function walk(node, x) {
+      const kids = mmUI.collapsed[node.id] ? [] : node.children;
+      if (!kids.length) { const y = yCur*52+40; yCur++; nodes.push({...node,x,y,hasKids:node.children.length>0}); return y; }
+      const ys = kids.map(ch => walk(ch, x + dir*200)); const y=(ys[0]+ys[ys.length-1])/2;
+      nodes.push({...node,x,y,hasKids:node.children.length>0});
+      kids.forEach((_,i)=>edges.push({x1:x+(dir>0?156:0),y1:y,x2:x+dir*200+(dir>0?0:156),y2:ys[i]}));
+      return y;
+    }
+    walk(tree, mp.layout==='rtl'?560:30);
+    const minX = Math.min(0, ...nodes.map(n=>n.x-20)), maxX = Math.max(760, ...nodes.map(n=>n.x+190));
+    const h = Math.max(360, yCur*52+40);
+    const sq = normalizeFa(mmUI.search);
+    root.innerHTML = `<div class="card mb-3 flex items-center justify-between wrap gap-2">
+      <div class="flex gap-2 wrap">
+        <select class="select" id="mmLayout" style="width:auto;"><option value="ltr" ${mp.layout==='ltr'?'selected':''}>LTR</option><option value="rtl" ${mp.layout==='rtl'?'selected':''}>RTL</option></select>
+        <input class="input" id="mmSearch" style="width:150px;" placeholder="Search node..." value="${escapeHtml(mmUI.search)}">
+        <button class="btn btn-sm" id="mmToCards">Convert to Cards</button>
+      </div>
+      <div class="flex gap-1 wrap">
+        <button class="btn btn-sm" id="mmZOut">−</button><span class="badge ltr">${Math.round(mmUI.zoom*100)}%</span><button class="btn btn-sm" id="mmZIn">+</button>
+        <button class="btn btn-sm" id="mmExpSvg">SVG</button><button class="btn btn-sm" id="mmExpMd">MD</button><button class="btn btn-sm" id="mmExpJson">JSON</button>
+      </div>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><textarea class="textarea mono" id="mmMd" style="min-height:430px;font-size:12px;" dir="auto">${escapeHtml(mp.markdown)}</textarea></div>
+      <div class="card span-2" style="padding:10px;"><div class="mindmap-viewport" id="mmVp" dir="ltr">
+        <svg id="mmSvg" viewBox="${minX} 0 ${maxX-minX} ${h}">
+          <g transform="translate(${mmUI.panX},${mmUI.panY}) scale(${mmUI.zoom})">
+            ${edges.map(e=>`<path d="M ${e.x1} ${e.y1} C ${(e.x1+e.x2)/2} ${e.y1}, ${(e.x1+e.x2)/2} ${e.y2}, ${e.x2} ${e.y2}" fill="none" stroke="var(--border-strong)" stroke-width="2"/>`).join('')}
+            ${nodes.map(n=>{ const hit=sq&&normalizeFa(n.text).includes(sq), isR=n.depth===0;
+              return `<g data-mmn="${n.id}" style="cursor:pointer;"><rect x="${n.x}" y="${n.y-17}" width="156" height="34" rx="7" fill="${hit?'var(--warning-soft)':isR?'var(--primary)':'var(--surface)'}" stroke="${hit?'var(--warning)':isR?'var(--primary)':'var(--border-strong)'}" stroke-width="1.5"/>
+                <text x="${n.x+78}" y="${n.y+4}" text-anchor="middle" fill="${isR?'#fff':'var(--text)'}" font-size="11.5">${escapeHtml(n.text.slice(0,22))}</text></g>`; }).join('')}
+          </g>
+        </svg>
+      </div></div>
+    </div>`;
+    root.querySelector('#mmLayout').onchange = e => { mp.layout = e.target.value; save(); renderMindMaps(root); };
+    root.querySelector('#mmSearch').oninput = e => { mmUI.search = e.target.value; renderMindMaps(root); };
+    root.querySelector('#mmMd').oninput = e => { mp.markdown = e.target.value; save(); renderMindMaps(root); };
+    root.querySelector('#mmZIn').onclick = () => { mmUI.zoom = Math.min(2.2, mmUI.zoom+0.15); renderMindMaps(root); };
+    root.querySelector('#mmZOut').onclick = () => { mmUI.zoom = Math.max(0.4, mmUI.zoom-0.15); renderMindMaps(root); };
+    root.querySelector('#mmExpSvg').onclick = () => dlFile('mindmap.svg', root.querySelector('#mmSvg').outerHTML, 'image/svg+xml');
+    root.querySelector('#mmExpMd').onclick = () => dlFile('mindmap.md', mp.markdown, 'text/markdown');
+    root.querySelector('#mmExpJson').onclick = () => dlFile('mindmap.json', JSON.stringify(tree,null,2), 'application/json');
+    root.querySelector('#mmToCards').onclick = () => {
+      const dk = cur().decks[0]?.id; if (!dk) return;
+      let added=0;
+      const pushNodes = (nd, parent='') => { if (parent) { cur().cards.push({id:uid('c'),deckId:dk,type:'basic',front:`${parent} → ؟`,back:nd.text,tags:['mindmap'],note:'',starred:false,flagged:false,suspended:false,deletedAt:null,srs:{due:Date.now()-1000,interval:0,ease:2.5,reps:0,lapses:0,stability:0,difficulty:5,box:1,lastReview:0,state:'new'}}); added++; } nd.children.forEach(c=>pushNodes(c,nd.text)); };
+      pushNodes(tree); save(); toast(`${added} cards created from Mind Map`,'success');
+    };
+    root.querySelectorAll('[data-mmn]').forEach(g => g.onclick = () => { mmUI.collapsed[g.dataset.mmn]=!mmUI.collapsed[g.dataset.mmn]; renderMindMaps(root); });
+  }
+
+  // ---------- IMAGE OCCLUSION ----------
+  function renderOcclusion(root) {
+    if (!occUI.deckId && cur().decks[0]) occUI.deckId = cur().decks[0].id;
+    const sel = occUI.masks.find(m=>m.id===occUI.selectedId);
+    root.innerHTML = `<div class="grid grid-3">
+      <div class="card span-2">
+        <div class="card-title"><span>Image Occlusion</span><div class="flex gap-2 wrap">
+          <label class="btn btn-sm" style="cursor:pointer;">Upload Image<input type="file" id="ocFile" accept="image/*" class="hidden"></label>
+          <select class="select" id="ocMode" style="width:auto;"><option value="hide-one-guess-one" ${occUI.mode==='hide-one-guess-one'?'selected':''}>Hide One, Guess One</option><option value="hide-all-guess-one" ${occUI.mode==='hide-all-guess-one'?'selected':''}>Hide All, Guess One</option><option value="hide-all-guess-all" ${occUI.mode==='hide-all-guess-all'?'selected':''}>Hide All, Guess All</option></select>
+          <button class="btn btn-sm" id="ocPrev">${occUI.preview?'Edit':'Preview'}</button>
+        </div></div>
+        <div class="occ-stage">${!occUI.img?'<div class="empty-state">Upload an image and drag to draw occlusion masks.</div>':`<div class="occ-wrapper" id="ocWrap"><img src="${occUI.img}" alt="Occlusion">
+          ${occUI.masks.map((m,i)=>`<div class="occ-rect ${m.id===occUI.selectedId?'selected':''} ${occUI.preview?'revealed':''}" data-om="${m.id}" style="left:${m.x}%;top:${m.y}%;width:${m.w}%;height:${m.h}%;">${occUI.preview?escapeHtml(m.label||`#${i+1}`):i+1}</div>`).join('')}
+        </div>`}</div>
+      </div>
+      <div class="card"><div class="field"><label class="field-label">Target Deck</label><select class="select" id="ocDeck">${cur().decks.filter(d=>!d.deletedAt).map(d=>`<option value="${d.id}" ${occUI.deckId===d.id?'selected':''}>${escapeHtml(d.name)}</option>`).join('')}</select></div>
+        ${sel?`<div class="field"><label class="field-label">Mask Answer</label><input class="input" id="ocLbl" value="${escapeHtml(sel.label||'')}"></div><button class="btn btn-danger btn-sm mb-3" id="ocDel">${I.trash} Delete Mask</button>`:'<div class="card-sub mb-3">Click a mask to edit its answer.</div>'}
+        <button class="btn btn-primary" style="width:100%;" id="ocSave" ${occUI.img&&occUI.masks.length?'':'disabled'}>Create Occlusion Card(s)</button>
+      </div>
+    </div>`;
+    root.querySelector('#ocDeck').onchange = e => occUI.deckId = e.target.value;
+    root.querySelector('#ocMode').onchange = e => occUI.mode = e.target.value;
+    root.querySelector('#ocPrev').onclick = () => { occUI.preview = !occUI.preview; renderOcclusion(root); };
+    const lbl = root.querySelector('#ocLbl'); if (lbl && sel) lbl.oninput = e => sel.label = e.target.value;
+    const dl = root.querySelector('#ocDel'); if (dl && sel) dl.onclick = () => { occUI.masks = occUI.masks.filter(m=>m.id!==sel.id); occUI.selectedId=null; renderOcclusion(root); };
+    root.querySelector('#ocFile').onchange = e => {
+      const f=e.target.files?.[0]; if(!f) return; const r=new FileReader();
+      r.onload=()=>{ const img=new Image(); img.onload=()=>{ const sc=Math.min(1,900/img.width), cv=document.createElement('canvas'); cv.width=Math.round(img.width*sc); cv.height=Math.round(img.height*sc); cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); occUI.img=cv.toDataURL('image/jpeg',0.8); occUI.masks=[]; renderOcclusion(root); }; img.src=r.result; };
+      r.readAsDataURL(f);
+    };
+    root.querySelector('#ocSave').onclick = () => {
+      cur().cards.push({ id:uid('c'), deckId:occUI.deckId, type:'occlusion', front:`Image Occlusion (${occUI.mode})`, back:occUI.masks.map((m,i)=>`${i+1}: ${m.label||'—'}`).join('\n'), image:occUI.img, masks:occUI.masks.map((m,i)=>({...m,target:i===0})), tags:['occlusion'], note:'', starred:false, flagged:false, suspended:false, deletedAt:null, srs:{due:Date.now()-1000,interval:0,ease:2.5,reps:0,lapses:0,stability:0,difficulty:5,box:1,lastReview:0,state:'new'} });
+      save(); toast('Occlusion card created','success');
+    };
+    root.querySelectorAll('[data-om]').forEach(el => el.onclick = e => { e.stopPropagation(); occUI.selectedId = el.dataset.om; renderOcclusion(root); });
+    const wrap = root.querySelector('#ocWrap');
+    if (wrap && !occUI.preview) {
+      wrap.onmousedown = e => { if(e.target.dataset?.om) return; const b=wrap.getBoundingClientRect(); occUI.drawing=true; occUI.sx=((e.clientX-b.left)/b.width)*100; occUI.sy=((e.clientY-b.top)/b.height)*100; occUI.temp={x:occUI.sx,y:occUI.sy,w:0,h:0}; };
+      wrap.onmousemove = e => { if(!occUI.drawing) return; const b=wrap.getBoundingClientRect(), cx=((e.clientX-b.left)/b.width)*100, cy=((e.clientY-b.top)/b.height)*100; occUI.temp={x:Math.max(0,Math.min(occUI.sx,cx)),y:Math.max(0,Math.min(occUI.sy,cy)),w:Math.abs(cx-occUI.sx),h:Math.abs(cy-occUI.sy)}; };
+      wrap.onmouseup = () => { if(!occUI.drawing) return; occUI.drawing=false; if(occUI.temp && occUI.temp.w>2 && occUI.temp.h>2){ const m={id:uid('m'),...occUI.temp,label:''}; occUI.masks.push(m); occUI.selectedId=m.id; } occUI.temp=null; renderOcclusion(root); };
+    }
+  }
+
+  // ---------- CALENDAR / PLANNER / STATS / EXAM / POMODORO / ACHIEVEMENTS / PLUGINS / TRASH / SETTINGS ----------
+  function renderCalendar(root) {
+    const mode = cur().settings.calendarMode || 'jalali';
+    const ref = new Date(); ref.setDate(1); ref.setMonth(ref.getMonth()+calUI.offset);
+    const y=ref.getFullYear(), m=ref.getMonth(), dim=new Date(y,m+1,0).getDate(), fd=ref.getDay();
+    const jm = g2j(y,m+1,15);
+    const title = mode==='jalali' ? `${J_MONTHS[jm[1]-1]} ${jm[0]} (${G_MONTHS[m]} ${y})` : `${G_MONTHS[m]} ${y}`;
+    const dueMap={}; liveCards().filter(c=>!c.suspended).forEach(c=>{const k=todayStr(new Date(c.srs?.due||Date.now())); dueMap[k]=(dueMap[k]||0)+1;});
+    const dows = cur().settings.lang==='fa'?['ی','د','س','چ','پ','ج','ش']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    let cells=''; for(let i=0;i<fd;i++) cells+='<div class="cal-day empty"></div>';
+    for(let d=1;d<=dim;d++){ const k=todayStr(new Date(y,m,d)), j=g2j(y,m+1,d), cnt=dueMap[k]||0;
+      cells+=`<div class="cal-day ${k===todayStr()?'today':''} ${k===calUI.selected?'selected':''}" data-cd="${k}"><div class="flex justify-between"><strong class="ltr">${mode==='jalali'?j[2]:d}</strong><span class="ltr" style="font-size:10px;color:var(--text-dim);">${mode==='jalali'?d:j[2]}</span></div>${cnt?`<span class="badge badge-warning ltr" style="align-self:flex-end;">${cnt}</span>`:''}</div>`; }
+    root.innerHTML = `<div class="card mb-3 flex justify-between items-center wrap gap-2"><div class="flex gap-2 items-center"><button class="btn btn-sm" id="cPrev">‹</button><strong>${title}</strong><button class="btn btn-sm" id="cNext">›</button></div>
+      <div class="flex gap-2"><button class="btn btn-sm ${mode==='jalali'?'btn-primary':''}" id="cJ">شمسی</button><button class="btn btn-sm ${mode==='gregorian'?'btn-primary':''}" id="cG">Gregorian</button></div></div>
+      <div class="card"><div class="cal-grid mb-2">${dows.map(x=>`<div class="cal-head">${x}</div>`).join('')}</div><div class="cal-grid">${cells}</div></div>`;
+    root.querySelector('#cPrev').onclick=()=>{calUI.offset--;renderCalendar(root);};
+    root.querySelector('#cNext').onclick=()=>{calUI.offset++;renderCalendar(root);};
+    root.querySelector('#cJ').onclick=()=>{cur().settings.calendarMode='jalali';save();renderCalendar(root);};
+    root.querySelector('#cG').onclick=()=>{cur().settings.calendarMode='gregorian';save();renderCalendar(root);};
+    root.querySelectorAll('[data-cd]').forEach(el=>el.onclick=()=>{calUI.selected=el.dataset.cd;renderCalendar(root);});
+  }
+
+  function renderPlanner(root) {
+    const p = cur().planner; const gs = globalStats();
+    const estTotalMin = Math.round((gs.due*12)/60);
+    const over = estTotalMin > p.dailyMinutes;
+    root.innerHTML = `<div class="grid grid-2">
+      <div class="card"><div class="card-title">Smart Study Planner</div>
+        <div class="grid grid-2"><div class="field"><label class="field-label">Daily Available (min)</label><input class="input" type="number" id="plMin" value="${p.dailyMinutes}"></div>
+        <div class="field"><label class="field-label">Start Time</label><input class="input" type="time" id="plTime" value="${p.startHour}"></div></div>
+        <button class="btn btn-primary btn-sm" id="plSave">Update Plan</button>
+        ${over?`<div class="mt-3 badge badge-warning" style="padding:8px 10px;border-radius:8px;display:block;">حجم امروز (~${estTotalMin}m) بیشتر از زمان آزاد شما (${p.dailyMinutes}m) است — پیشنهاد: کاهش کارت جدید یا تقسیم جلسه.</div>`:''}
+      </div>
+      <div class="card"><div class="card-title">Suggested Today Schedule</div>
+        ${cur().decks.filter(d=>!d.deletedAt&&!d.archived).map((d,i)=>{ const st=deckStats(d.id); return `<div style="display:flex;justify-content:space-between;padding:8px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;"><span dir="auto">${escapeHtml(d.name)}</span><span class="ltr card-sub">${st.due} due • ~${Math.max(1,Math.round(st.due*12/60))}m</span></div>`; }).join('')}
+      </div>
+    </div>`;
+    root.querySelector('#plSave').onclick = () => { p.dailyMinutes=Math.max(5,Number(root.querySelector('#plMin').value)||45); p.startHour=root.querySelector('#plTime').value; save(); renderPlanner(root); };
+  }
+
+  function renderStats(root) {
+    const gs = globalStats();
+    const fc = []; for(let i=0;i<30;i++){ const d=new Date(); d.setDate(d.getDate()+i); const k=todayStr(d); fc.push(liveCards().filter(c=>!c.suspended&&todayStr(new Date(c.srs?.due||Date.now()))===k).length); }
+    const maxF = Math.max(4, ...fc);
+    root.innerHTML = `<div class="grid grid-4 mb-3">
+      <div class="kpi"><div class="kpi-label">Actual Retention</div><div class="kpi-val ltr">${gs.retention===null?t('dataInsuff'):gs.retention+'%'}</div></div>
+      <div class="kpi"><div class="kpi-label">Total Reviews</div><div class="kpi-val ltr">${gs.totalReviews}</div></div>
+      <div class="kpi"><div class="kpi-label">Current Streak</div><div class="kpi-val ltr">${gs.streak}d</div></div>
+      <div class="kpi"><div class="kpi-label">Focus Logged</div><div class="kpi-val ltr">${cur().focusLogs.reduce((a,b)=>a+(b.minutes||0),0)}m</div></div>
+    </div>
+    <div class="card mb-3"><div class="card-title">30-Day Due Forecast</div>
+      <svg width="100%" height="160" viewBox="0 0 480 160">${fc.map((c,i)=>{const h=Math.round((c/maxF)*115); return `<rect x="${12+i*15.2}" y="${132-h}" width="11" height="${Math.max(2,h)}" rx="2" fill="${c?'var(--accent)':'var(--surface-2)'}"><title>+${i}d: ${c}</title></rect>`; }).join('')}<text x="12" y="150" fill="var(--text-dim)" font-size="11">Today</text><text x="462" y="150" text-anchor="end" fill="var(--text-dim)" font-size="11">+30d</text></svg>
+    </div>`;
+  }
+
+  function renderExam(root) {
+    if (!examUI.active) {
+      root.innerHTML = `<div class="card" style="max-width:560px;margin:0 auto;">
+        <div class="card-title">Exam Mode (Does not alter SRS history)</div>
+        <div class="field"><label class="field-label">Deck</label><select class="select" id="exD"><option value="all">All Decks</option>${cur().decks.filter(d=>!d.deletedAt).map(d=>`<option value="${d.id}">${escapeHtml(d.name)}</option>`).join('')}</select></div>
+        <div class="field"><label class="field-label">Question Count</label><input class="input" type="number" min="1" max="50" id="exN" value="${examUI.count}"></div>
+        <button class="btn btn-primary" id="exStart">Start Exam</button>
+      </div>`;
+      root.querySelector('#exStart').onclick = () => {
+        const dId=root.querySelector('#exD').value, n=Math.max(1,Number(root.querySelector('#exN').value)||5);
+        let pool=liveCards(); if(dId!=='all') pool=pool.filter(c=>c.deckId===dId);
+        examUI.questions=[...pool].sort(()=>Math.random()-0.5).slice(0,n); examUI.answers={}; examUI.submitted=false; examUI.active=true; renderExam(root);
+      };
+      return;
+    }
+    const okCount = examUI.submitted ? examUI.questions.filter((q,i)=>examUI.answers[i]==='ok').length : 0;
+    root.innerHTML = `<div class="card">
+      <div class="card-title"><span>Exam (${examUI.questions.length} Qs)</span><div class="flex gap-2">${examUI.submitted?`<span class="badge badge-success">Score: ${okCount}/${examUI.questions.length}</span>`:''}<button class="btn btn-sm" id="exExit">Exit</button></div></div>
+      <div class="flex-col gap-3">${examUI.questions.map((q,i)=>`<div style="padding:10px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;">
+        <div dir="auto"><strong>${i+1}.</strong> ${escapeHtml(q.front)}</div>
+        ${examUI.submitted?`<div class="mt-2 card-sub" dir="auto">Answer: ${escapeHtml(q.back)}</div>
+          <div class="flex gap-2 mt-2"><button class="btn btn-sm ${examUI.answers[i]==='ok'?'btn-success':''}" data-exok="${i}">Correct</button><button class="btn btn-sm ${examUI.answers[i]==='no'?'btn-danger':''}" data-exno="${i}">Wrong</button></div>`:''}
+      </div>`).join('')}</div>
+      <div class="mt-3"><button class="btn btn-primary" id="exSub">${examUI.submitted?'Recalculate':'Finish & Grade'}</button></div>
+    </div>`;
+    root.querySelector('#exExit').onclick=()=>{examUI.active=false;renderExam(root);};
+    root.querySelector('#exSub').onclick=()=>{examUI.submitted=true;renderExam(root);};
+    root.querySelectorAll('[data-exok]').forEach(b=>b.onclick=()=>{examUI.answers[b.dataset.exok]='ok';renderExam(root);});
+    root.querySelectorAll('[data-exno]').forEach(b=>b.onclick=()=>{examUI.answers[b.dataset.exno]='no';renderExam(root);});
+  }
+
+  function renderPomodoro(root) {
+    const mm=String(Math.floor(pomoUI.sec/60)).padStart(2,'0'), ss=String(pomoUI.sec%60).padStart(2,'0');
+    root.innerHTML = `<div class="card" style="max-width:460px;margin:0 auto;text-align:center;">
+      <div class="flex justify-center gap-2 mb-3">
+        <button class="btn btn-sm ${pomoUI.mode==='work'?'btn-primary':''}" data-pm="work">25/5 Focus</button>
+        <button class="btn btn-sm ${pomoUI.mode==='short'?'btn-primary':''}" data-pm="short">Break</button>
+        <button class="btn btn-sm ${pomoUI.mode==='long'?'btn-primary':''}" data-pm="long">Long</button>
+      </div>
+      <div class="mono ltr" style="font-size:52px;font-weight:700;margin:16px 0;">${mm}:${ss}</div>
+      <div class="flex justify-center gap-2"><button class="btn btn-primary" id="pmGo">${pomoUI.running?`${I.pause} Pause`:`${I.study} Start`}</button><button class="btn" id="pmRs">${I.reset} Reset</button></div>
+    </div>`;
+    root.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{clearInterval(pomoUI.tid);pomoUI.running=false;pomoUI.mode=b.dataset.pm;pomoUI.sec=(pomoUI.mode==='work'?25:pomoUI.mode==='short'?5:15)*60;renderPomodoro(root);});
+    root.querySelector('#pmRs').onclick=()=>{clearInterval(pomoUI.tid);pomoUI.running=false;pomoUI.sec=(pomoUI.mode==='work'?25:pomoUI.mode==='short'?5:15)*60;renderPomodoro(root);};
+    root.querySelector('#pmGo').onclick=()=>{
+      if(pomoUI.running){clearInterval(pomoUI.tid);pomoUI.running=false;}
+      else{pomoUI.running=true;clearInterval(pomoUI.tid);pomoUI.tid=setInterval(()=>{pomoUI.sec--;if(pomoUI.sec<=0){clearInterval(pomoUI.tid);pomoUI.running=false;if(pomoUI.mode==='work'){cur().focusLogs.push({date:todayStr(),minutes:25});save();}notify('MEMORA Pomodoro','Session finished!');pomoUI.sec=1500;}if(activeView==='pomodoro')renderPomodoro(document.getElementById('viewRoot'));},1000);}
+      renderPomodoro(root);
+    };
+  }
+
+  function renderAchievements(root) {
+    const gs = globalStats();
+    const list = [
+      ['First Review', gs.totalReviews>=1, `${gs.totalReviews}/1`],
+      ['100 Reviews', gs.totalReviews>=100, `${gs.totalReviews}/100`],
+      ['7-Day Streak', gs.streak>=7, `${gs.streak}/7`],
+      ['30-Day Streak', gs.streak>=30, `${gs.streak}/30`],
+      ['Collector (25 cards)', gs.totalCards>=25, `${gs.totalCards}/25`]
+    ];
+    root.innerHTML = `<div class="grid grid-3">${list.map(([name,ok,prog])=>`<div class="card" style="${ok?'border-color:var(--success);background:var(--success-soft);':''}">
+      <strong>${name}</strong><div class="card-sub ltr mt-1">${ok?'Unlocked':'Progress: '+prog}</div></div>`).join('')}</div>`;
+  }
+
+  function renderPlugins(root) {
+    const defs = [['occlusion','Image Occlusion'],['mindmaps','Mind Maps'],['pomodoro','Pomodoro Focus'],['calendar','Calendar'],['planner','Study Planner'],['exam','Exam Mode'],['ai','AI Assistant & Prompts'],['tts','Text-to-Speech'],['gamification','Gamification / Achievements'],['leech','Leech Manager']];
+    root.innerHTML = `<div class="grid grid-2">${defs.map(([k,n])=>`<div class="card flex justify-between items-center"><strong>${n}</strong><label class="switch"><input type="checkbox" data-pl="${k}" ${cur().settings.plugins[k]?'checked':''}><span class="switch-track"><span class="switch-thumb"></span></span></label></div>`).join('')}</div>`;
+    root.querySelectorAll('[data-pl]').forEach(el=>el.onchange=()=>{cur().settings.plugins[el.dataset.pl]=el.checked;save();renderSidebar();});
+  }
+
+  function renderTrash(root) {
+    const td = cur().decks.filter(d=>d.deletedAt), tc = cur().cards.filter(c=>c.deletedAt);
+    root.innerHTML = `<div class="card"><div class="card-title"><span>Trash</span><button class="btn btn-danger btn-sm" id="trEmpty" ${(td.length||tc.length)?'':'disabled'}>Empty Trash</button></div>
+      ${(!td.length&&!tc.length)?'<div class="empty-state">Trash is empty.</div>':''}
+      ${td.map(d=>`<div class="flex justify-between items-center mb-2" style="padding:8px;background:var(--surface-2);border-radius:6px;"><span>Deck: ${escapeHtml(d.name)}</span><button class="btn btn-sm" data-rd="${d.id}">Restore</button></div>`).join('')}
+      ${tc.map(c=>`<div class="flex justify-between items-center mb-2" style="padding:8px;background:var(--surface-2);border-radius:6px;"><span>Card: ${escapeHtml(c.front.slice(0,48))}</span><button class="btn btn-sm" data-rc="${c.id}">Restore</button></div>`).join('')}
+    </div>`;
+    root.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{const d=getDeck(b.dataset.rd);if(d)d.deletedAt=null;cur().cards.filter(c=>c.deckId===b.dataset.rd).forEach(c=>c.deletedAt=null);save();renderTrash(root);});
+    root.querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>{const c=cur().cards.find(x=>x.id===b.dataset.rc);if(c)c.deletedAt=null;save();renderTrash(root);});
+    root.querySelector('#trEmpty').onclick=()=>confirmBox('Permanently delete all items in Trash?',()=>{cur().decks=cur().decks.filter(d=>!d.deletedAt);cur().cards=cur().cards.filter(c=>!c.deletedAt);save();renderTrash(root);});
+  }
+
+  function renderSettings(root) {
+    const s = cur().settings;
+    const sq = normalizeFa(settingsQuery);
+    const show = k => !sq || normalizeFa(k).includes(sq);
+    root.innerHTML = `<div class="card mb-3"><input class="input" id="sqIn" placeholder="Search settings..." value="${escapeHtml(settingsQuery)}"></div>
+      <div class="grid grid-2">
+        ${show('theme language rtl ltr dark light midnight color font radius') ? `<div class="card span-2">
+          <div class="card-title"><span>12 Themes & Visual Customization</span>
+            <div class="flex gap-2"><button class="btn btn-sm" id="expTheme">Export Theme JSON</button><label class="btn btn-sm" style="cursor:pointer;">Import Theme<input type="file" id="impTheme" accept=".json" class="hidden"></label></div>
+          </div>
+          <div class="theme-grid mb-3">${THEMES.map(th=>`<button class="theme-tile ${s.theme===th.id?'active':''}" data-th="${th.id}"><div class="theme-dots">${th.sw.map(c=>`<span class="theme-dot" style="background:${c};"></span>`).join('')}</div>${th.name}</button>`).join('')}</div>
+          <div class="grid grid-4">
+            <div class="field"><label class="field-label">Language</label><select class="select" id="sLang"><option value="fa" ${s.lang==='fa'?'selected':''}>فارسی (RTL)</option><option value="en" ${s.lang==='en'?'selected':''}>English (LTR)</option></select></div>
+            <div class="field"><label class="field-label">Digits</label><select class="select" id="sDig"><option value="en" ${s.digitMode==='en'?'selected':''}>123</option><option value="fa" ${s.digitMode==='fa'?'selected':''}>۱۲۳</option></select></div>
+            <div class="field"><label class="field-label">Density</label><select class="select" id="sDen"><option value="compact" ${s.density==='compact'?'selected':''}>Compact</option><option value="normal" ${s.density==='normal'?'selected':''}>Normal</option><option value="comfortable" ${s.density==='comfortable'?'selected':''}>Comfortable</option></select></div>
+            <div class="field"><label class="field-label">Study Anim</label><select class="select" id="sAnim"><option value="fade" ${s.studyAnim==='fade'?'selected':''}>Fade</option><option value="slide" ${s.studyAnim==='slide'?'selected':''}>Slide</option><option value="flip" ${s.studyAnim==='flip'?'selected':''}>Flip</option><option value="instant" ${s.studyAnim==='instant'?'selected':''}>Instant</option></select></div>
+          </div>
+          <div class="grid grid-3">
+            <div class="field"><label class="field-label">Font Size (px)</label><input class="input" type="number" min="12" max="18" id="sFs" value="${s.fontSize}"></div>
+            <div class="field"><label class="field-label">Radius (px)</label><input class="input" type="number" min="0" max="20" id="sRad" value="${s.radius}"></div>
+            <div class="field"><label class="field-label">Custom Primary</label><input class="input" type="color" id="sCp" value="${escapeHtml(s.customColors?.primary||'#818CF8')}" style="height:36px;padding:3px;"></div>
+          </div>
+        </div>`:''}
+        ${show('algorithm fsrs leitner sm2 retention goal') ? `<div class="card"><div class="card-title">Learning Algorithm & Limits</div>
+          <div class="grid grid-2">
+            <div class="field"><label class="field-label">Default Algo</label><select class="select" id="sAlgo"><option value="fsrs" ${s.defaultAlgo==='fsrs'?'selected':''}>FSRS (Recommended)</option><option value="leitner" ${s.defaultAlgo==='leitner'?'selected':''}>Leitner 7-Box</option><option value="sm2" ${s.defaultAlgo==='sm2'?'selected':''}>SM-2</option></select></div>
+            <div class="field"><label class="field-label">Desired Retention</label><input class="input" type="number" step="0.01" min="0.7" max="0.97" id="sRet" value="${s.desiredRetention}"></div>
+            <div class="field"><label class="field-label">Daily Goal</label><input class="input" type="number" id="sGoal" value="${s.dailyGoal}"></div>
+            <div class="field"><label class="field-label">Leitner Boxes (3-10)</label><input class="input" type="number" min="3" max="10" id="sLBox" value="${s.leitnerBoxCount}"></div>
+          </div>
+        </div>`:''}
+        ${show('notification tray audio tts gamification reset') ? `<div class="card"><div class="card-title">System, Audio & Gamification</div>
+          <div class="flex justify-between items-center mb-2"><span>Windows Notifications</span><label class="switch"><input type="checkbox" id="sNotif" ${s.notificationsEnabled?'checked':''}><span class="switch-track"><span class="switch-thumb"></span></span></label></div>
+          <div class="flex justify-between items-center mb-2"><span>Minimize to System Tray</span><label class="switch"><input type="checkbox" id="sTray" ${s.minimizeToTray?'checked':''}><span class="switch-track"><span class="switch-thumb"></span></span></label></div>
+          <div class="flex justify-between items-center mb-3"><span>Gamification / Achievements</span><label class="switch"><input type="checkbox" id="sGam" ${s.gamificationEnabled?'checked':''}><span class="switch-track"><span class="switch-thumb"></span></span></label></div>
+          <div class="flex gap-2 wrap"><button class="btn btn-sm" id="sTestN">Test Notification</button><button class="btn btn-danger btn-sm" id="sReset">Reset Profile</button></div>
+        </div>`:''}
+      </div>`;
+
+    root.querySelector('#sqIn').oninput = e => { settingsQuery = e.target.value; renderSettings(root); };
+    root.querySelectorAll('[data-th]').forEach(el => el.onclick = () => { s.theme = el.dataset.th; s.customColors = null; save(); renderSettings(root); applyAppearance(); });
+    const b = (id,fn) => { const el=root.querySelector(id); if(el) el.onchange=fn; };
+    b('#sLang', e=>{s.lang=e.target.value;save();render();});
+    b('#sDig', e=>{s.digitMode=e.target.value;save();render();});
+    b('#sDen', e=>{s.density=e.target.value;save();applyAppearance();});
+    b('#sAnim', e=>{s.studyAnim=e.target.value;s.animations=e.target.value!=='instant';save();applyAppearance();});
+    b('#sFs', e=>{s.fontSize=Number(e.target.value)||14;save();applyAppearance();});
+    b('#sRad', e=>{s.radius=Number(e.target.value)||10;save();applyAppearance();});
+    b('#sCp', e=>{s.customColors={...(s.customColors||{}),primary:e.target.value};save();applyAppearance();});
+    b('#sAlgo', e=>{s.defaultAlgo=e.target.value;save();});
+    b('#sRet', e=>{s.desiredRetention=Math.min(0.97,Math.max(0.7,Number(e.target.value)||0.9));save();});
+    b('#sGoal', e=>{s.dailyGoal=Math.max(1,Number(e.target.value)||25);save();});
+    b('#sLBox', e=>{s.leitnerBoxCount=Math.min(10,Math.max(3,Number(e.target.value)||7));save();});
+    b('#sNotif', e=>{s.notificationsEnabled=e.target.checked;save();});
+    b('#sTray', e=>{s.minimizeToTray=e.target.checked;save();if(window.memoraAPI&&window.memoraAPI.setMinimizeToTray)window.memoraAPI.setMinimizeToTray(e.target.checked);});
+    b('#sGam', e=>{s.gamificationEnabled=e.target.checked;save();renderSidebar();});
+    const tn = root.querySelector('#sTestN'); if(tn) tn.onclick=()=>notify('MEMORA v2.0','Notifications are active!');
+    const rs = root.querySelector('#sReset'); if(rs) rs.onclick=()=>confirmBox('Reset current profile to defaults?',()=>{const idx=rootState.profiles.findIndex(p=>p.id===cur().id);rootState.profiles[idx]=makeProfileData(cur().name,s.lang);rootState.activeProfileId=rootState.profiles[idx].id;save();render();});
+    const et = root.querySelector('#expTheme'); if(et) et.onclick=()=>dlFile('memora-theme.json', JSON.stringify({theme:s.theme,customColors:s.customColors,radius:s.radius,fontSize:s.fontSize},null,2),'application/json');
+    const it = root.querySelector('#impTheme'); if(it) it.onchange=e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.theme)s.theme=d.theme;if(d.customColors)s.customColors=d.customColors;save();applyAppearance();renderSettings(root);toast('Theme imported','success');}catch(_e){toast('Invalid theme JSON','danger');}};r.readAsText(f);};
+  }
+
+  function openProfileModal() {
+    openModal({
+      title:'Local Profiles',
+      bodyHtml:`<div class="flex-col gap-2 mb-3">${rootState.profiles.map(p=>`<div class="profile-chip" data-pf="${p.id}" style="${p.id===cur().id?'border-color:var(--primary);':''}"><div class="avatar-circle">${escapeHtml(p.avatar)}</div><strong>${escapeHtml(p.name)}</strong><span class="badge ltr" style="margin-inline-start:auto;">${p.cards.filter(c=>!c.deletedAt).length} cards</span></div>`).join('')}</div>
+        <div class="flex gap-2"><input class="input" id="newPfName" placeholder="New profile name..."><button class="btn btn-primary btn-sm" id="addPfBtn">Add</button></div>`,
+      onMount:r=>{
+        r.querySelectorAll('[data-pf]').forEach(el=>el.onclick=()=>{rootState.activeProfileId=el.dataset.pf;save();closeModal();render();});
+        r.querySelector('#addPfBtn').onclick=()=>{const n=r.querySelector('#newPfName').value.trim();if(!n)return;const np=makeProfileData(n,cur().settings.lang);rootState.profiles.push(np);rootState.activeProfileId=np.id;save();closeModal();render();};
+      }
+    });
+  }
+
+  function openSearchModal() {
+    openModal({
+      title:'Command Palette & Global Search (Ctrl+K)',
+      bodyHtml:`<input class="input mb-3" id="gsIn" placeholder="${t('searchPh')}"><div id="gsOut"></div>`,
+      onMount:r=>{
+        const inp=r.querySelector('#gsIn'), out=r.querySelector('#gsOut');
+        const upd=()=>{
+          const q=normalizeFa(inp.value);
+          const ds=cur().decks.filter(d=>!d.deletedAt&&(!q||normalizeFa(d.name).includes(q))).slice(0,5);
+          const cs=liveCards().filter(c=>q&&normalizeFa(c.front+' '+c.back).includes(q)).slice(0,8);
+          out.innerHTML = ds.map(d=>`<div class="nav-item" data-gsd="${d.id}">${I.decks}<span dir="auto">${escapeHtml(d.name)}</span><span class="nav-badge">Deck</span></div>`).join('') +
+            cs.map(c=>`<div class="nav-item" data-gsc="${c.deckId}">${I.study}<span dir="auto">${escapeHtml(c.front.slice(0,54))}</span><span class="nav-badge">Card</span></div>`).join('');
+          out.querySelectorAll('[data-gsd]').forEach(el=>el.onclick=()=>{closeModal();startStudy(el.dataset.gsd,'normal');});
+          out.querySelectorAll('[data-gsc]').forEach(el=>el.onclick=()=>{closeModal();startStudy(el.dataset.gsc,'cram');});
+        };
+        inp.oninput=upd; upd(); setTimeout(()=>inp.focus(),20);
+      }
+    });
+  }
+
+  function render() {
+    applyAppearance(); renderSidebar();
+    const r = document.getElementById('viewRoot');
+    if (activeView==='dashboard') renderDashboard(r);
+    else if (activeView==='study') renderStudy(r);
+    else if (activeView==='decks') renderDecks(r);
+    else if (activeView==='browse') renderBrowse(r);
+    else if (activeView==='leitner') renderLeitner(r);
+    else if (activeView==='import') renderImport(r);
+    else if (activeView==='ai') renderAI(r);
+    else if (activeView==='mindmaps') renderMindMaps(r);
+    else if (activeView==='occlusion') renderOcclusion(r);
+    else if (activeView==='calendar') renderCalendar(r);
+    else if (activeView==='planner') renderPlanner(r);
+    else if (activeView==='stats') renderStats(r);
+    else if (activeView==='exam') renderExam(r);
+    else if (activeView==='pomodoro') renderPomodoro(r);
+    else if (activeView==='achievements') renderAchievements(r);
+    else if (activeView==='plugins') renderPlugins(r);
+    else if (activeView==='trash') renderTrash(r);
+    else if (activeView==='settings') renderSettings(r);
+  }
+
+  // Wire header & global shortcuts
+  document.getElementById('searchIconSlot').innerHTML = I.search;
+  document.getElementById('sidebarToggleBtn').innerHTML = I.menu;
+  document.getElementById('quickThemeBtn').innerHTML = I.moon;
+  document.getElementById('sidebarToggleBtn').onclick = () => {
+    if (window.innerWidth <= 780) document.getElementById('sidebar').classList.toggle('open');
+    else { sidebarCollapsed = !sidebarCollapsed; applyAppearance(); }
+  };
+  document.getElementById('globalSearchBtn').onclick = openSearchModal;
+  document.getElementById('quickAddBtn').onclick = () => openCardModal(cur().decks[0]?.id);
+  document.getElementById('quickStudyBtn').onclick = () => startStudy('all','normal');
+  document.getElementById('profileSwitchBtn').onclick = openProfileModal;
+  document.getElementById('langToggleBtn').onclick = () => { cur().settings.lang = cur().settings.lang==='fa'?'en':'fa'; save(); render(); };
+  document.getElementById('quickThemeBtn').onclick = () => {
+    const idx = THEMES.findIndex(x=>x.id===cur().settings.theme);
+    cur().settings.theme = THEMES[(idx+1)%THEMES.length].id; cur().settings.customColors = null;
+    save(); applyAppearance(); toast(`Theme: ${THEMES[(idx+1)%THEMES.length].name}`);
+  };
+
+  window.addEventListener('keydown', e => {
+    if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k') { e.preventDefault(); openSearchModal(); return; }
+    if (e.key==='Escape') { closeModal(); return; }
+    const tag = (document.activeElement?.tagName||'').toLowerCase();
+    if (tag==='input'||tag==='textarea'||tag==='select'||document.getElementById('modalRoot').innerHTML) return;
+    if (activeView==='study') {
+      if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='z') { e.preventDefault(); undoReview(); return; }
+      const c = cur().cards.find(x=>x.id===study.currentId); if(!c) return;
+      if (e.code==='Space' && !study.revealed) { e.preventDefault(); study.revealed=true; render(); }
+      else if (study.revealed && ['1','2','3','4'].includes(e.key)) { e.preventDefault(); rateCard(Number(e.key)); }
+      else if (e.key.toLowerCase()==='r') speak(c.type==='vocab'?c.word:(study.revealed?c.back:c.front));
+      else if (e.key.toLowerCase()==='e') openCardModal(c.deckId, c);
+      else if (e.key.toLowerCase()==='f') { c.starred=!c.starred; save(); render(); }
+      else if (e.key.toLowerCase()==='h') { study.hintOpen=!study.hintOpen; render(); }
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
